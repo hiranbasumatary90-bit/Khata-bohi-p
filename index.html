@@ -1,0 +1,4399 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>KHATA BOHI PRO — Hisab Khata &amp; Fintech Web App</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM TOKENS: NAVY BLUE (#102F5E), ROYAL GOLD (#D4AF37), WHITE
+       ===================================================================== */
+    :root {
+      --navy-deep: #071428;
+      --navy-main: #102F5E;
+      --navy-mid: #1B4684;
+      --gold-royal: #D4AF37;
+      --gold-light: #F7DF8D;
+      --gold-dark: #8C670C;
+      --gold-tint: #FDF8E7;
+      --white: #FFFFFF;
+      --bg-app: #F6F7FB;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+      --green-main: #15803D;
+      --green-soft: #DCFCE7;
+      --red-main: #B91C1C;
+      --red-soft: #FEE2E2;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 3px 0 #E2E8F0, 0 8px 18px rgba(16, 47, 94, 0.06);
+      --shadow-navy: 0 5px 0 var(--navy-deep), 0 14px 28px rgba(16, 47, 94, 0.24);
+      --shadow-gold: 0 4px 0 #8A670D, 0 10px 20px rgba(151, 114, 17, 0.22);
+      --shadow-btn: 0 3px 0 var(--navy-deep), 0 6px 12px rgba(16, 47, 94, 0.16);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --fs-hero: clamp(30px, 8vw, 38px);
+      --fs-header: clamp(16px, 4.3vw, 18px);
+      --fs-body: clamp(14px, 3.7vw, 15px);
+      --fs-caption: 12px;
+      --fs-nav: clamp(12px, 3vw, 13px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      color: var(--slate-900);
+      background: linear-gradient(155deg, #DCE4F2 0%, #EDF2F8 55%, #DFE7F3 100%);
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-credit { color: var(--green-main); }
+    .text-debit { color: var(--red-main); }
+
+    /* =====================================================================
+       2. MOBILE SHELL & STICKY TOP HEADER
+       ===================================================================== */
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(7, 20, 40, 0.14);
+    }
+
+    @media (min-width: 521px) {
+      .shell {
+        min-height: calc(100dvh - 24px);
+        margin: 12px auto;
+        border-radius: 26px;
+        border: 2px solid var(--gold-royal);
+        overflow: clip;
+      }
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%);
+      border-bottom: 2px solid var(--gold-royal);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(16, 47, 94, 0.06);
+    }
+
+    .header-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mono-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, var(--navy-mid), var(--navy-main));
+      color: var(--gold-light);
+      border: 2px solid var(--gold-royal);
+      box-shadow: 0 3px 0 var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .header-text-wrap { min-width: 0; }
+
+    .header-kicker {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-biz-btn {
+      background: transparent;
+      border: none;
+      padding: 1px 0 0;
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--fs-header);
+      font-weight: 800;
+      color: var(--navy-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      text-align: left;
+    }
+
+    .header-biz-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .demo-quick-chip {
+      border: 1.5px solid var(--gold-royal);
+      background: var(--gold-tint);
+      color: var(--navy-deep);
+      border-radius: var(--radius-pill);
+      padding: 6px 9px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .round-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--navy-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--slate-200);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .round-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .round-icon-btn:active, .demo-quick-chip:active {
+      transform: translateY(1px);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-royal);
+      border: 1.5px solid var(--navy-main);
+      display: none;
+    }
+
+    .notif-dot.active { display: block; }
+
+    /* =====================================================================
+       3. MAIN AREA, CARDS & TACTILE BUTTONS (INCLUDING 26PX HERO BUTTONS)
+       ===================================================================== */
+    .main-area {
+      flex: 1;
+      padding: 13px 13px 168px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .screen-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .screen-panel.active { display: flex; }
+
+    .card-white {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 13px;
+    }
+
+    .card-gold-border {
+      background: var(--white);
+      border: 2px solid var(--gold-royal);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 #E5CF87, 0 10px 20px rgba(151, 114, 17, 0.1);
+      padding: 13px;
+    }
+
+    .hero-navy {
+      background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy-main) 52%, var(--navy-deep) 100%);
+      color: var(--white);
+      border: 2px solid var(--gold-royal);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-navy);
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-navy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(247, 223, 141, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(247, 223, 141, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-navy > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-amount {
+      font-size: var(--fs-hero);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.4px;
+      margin: 4px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: var(--fs-header);
+      font-weight: 800;
+      color: var(--navy-main);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .sub-title {
+      margin: 0;
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .meta-text {
+      margin: 0;
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-tactile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      text-decoration: none;
+      max-width: 100%;
+    }
+
+    .btn-tactile:active { transform: translateY(2px); }
+    .btn-tactile:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-navy-3d {
+      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-main) 100%);
+      color: var(--white);
+      border: 1.5px solid var(--gold-royal);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-gold-3d {
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-royal) 100%);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--navy-main);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-white-3d {
+      background: linear-gradient(180deg, var(--white) 0%, var(--slate-100) 100%);
+      color: var(--navy-main);
+      border: 1.5px solid var(--slate-300);
+      box-shadow: 0 3px 0 var(--slate-300), 0 6px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-green-3d {
+      background: linear-gradient(180deg, #22C55E 0%, #15803D 100%);
+      color: var(--white);
+      border: 1.5px solid #14532D;
+      box-shadow: 0 3px 0 #14532D, 0 8px 14px rgba(21, 128, 61, 0.2);
+    }
+
+    .btn-red-3d {
+      background: linear-gradient(180deg, #EF4444 0%, #B91C1C 100%);
+      color: var(--white);
+      border: 1.5px solid #7F1D1D;
+      box-shadow: 0 3px 0 #7F1D1D, 0 8px 14px rgba(185, 28, 28, 0.2);
+    }
+
+    .btn-sm {
+      font-size: var(--fs-caption);
+      padding: 8px 11px;
+    }
+
+    /* =====================================================================
+       26PX BOLD TACTILE ACTION BUTTONS (GAVE ₹, GOT ₹, WHATSAPP, SUBMIT)
+       ===================================================================== */
+    .btn-26-action {
+      font-family: var(--font-sans);
+      font-size: 26px !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.3px;
+      min-height: 62px;
+      padding: 13px 10px !important;
+      border-radius: 15px !important;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    @media (max-width: 365px) {
+      .passbook-sticky-pair .btn-26-action {
+        padding: 12px 4px !important;
+        letter-spacing: -0.6px;
+      }
+    }
+
+    .btn-wa-26 {
+      width: 100%;
+      background: linear-gradient(180deg, #25D366 0%, #15803D 100%);
+      color: var(--white);
+      border: 2px solid #0B4F27;
+      box-shadow: 0 5px 0 #0B4F27, 0 12px 22px rgba(21, 128, 61, 0.3);
+      font-family: var(--font-sans);
+      font-size: 26px !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      min-height: 64px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn-wa-26:active {
+      transform: translateY(2px);
+    }
+
+    /* =====================================================================
+       4. KHATA DASHBOARD & TWO-PAGE PASSBOOK/LEDGER VIEW
+       ===================================================================== */
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--gold-tint);
+      color: var(--navy-deep);
+      border: 1px solid var(--gold-royal);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: var(--fs-caption);
+      font-weight: 800;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .split-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .quick-action-tile {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200);
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      text-align: center;
+      min-height: 68px;
+      font-family: var(--font-sans);
+    }
+
+    .quick-action-tile:hover {
+      border-color: var(--gold-royal);
+      background: var(--gold-tint);
+    }
+
+    .quick-action-tile:active { transform: translateY(1px); }
+
+    .quick-action-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #EBF1FA;
+      color: var(--navy-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-action-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .quick-action-label {
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--slate-100);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--navy-main);
+      color: var(--gold-light);
+      box-shadow: 0 2px 0 var(--navy-deep);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-900);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-size: var(--fs-caption);
+      line-height: 1.45;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--navy-main);
+      box-shadow: 0 0 0 3px rgba(16, 47, 94, 0.12);
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--navy-main);
+      color: var(--gold-light);
+      border-color: var(--navy-main);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .party-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200), 0 6px 14px rgba(15, 23, 42, 0.04);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .party-card:hover { border-color: var(--gold-royal); }
+    .party-card:active { transform: translateY(1px); }
+
+    .party-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #E8EEF8;
+      color: var(--navy-main);
+      border: 1.5px solid var(--navy-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .party-meta-col { min-width: 0; }
+
+    .party-title {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .party-sub {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .party-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .party-amt {
+      font-size: var(--fs-header);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-royal);
+      border-radius: var(--radius-pill);
+      padding: 1px 6px;
+      font-size: var(--fs-caption);
+      font-weight: 800;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* Two-Page-in-One Customer / Supplier Passbook & Ledger View */
+    .passbook-view {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .passbook-view.active { display: flex; }
+
+    .passbook-head {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--navy-main);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .due-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--slate-100);
+      color: var(--navy-main);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .bar-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200);
+      overflow: hidden;
+    }
+
+    .bar-3-btn {
+      border: none;
+      border-right: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--navy-main);
+      padding: 9px 6px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .bar-3-btn:last-child { border-right: none; }
+    .bar-3-btn:active { background: var(--gold-tint); }
+
+    .pill-switch {
+      display: inline-flex;
+      background: var(--slate-100);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .pill-switch-btn {
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+
+    .pill-switch-btn.active {
+      background: var(--white);
+      color: var(--navy-main);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    .day-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200);
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+
+    .day-card-head {
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 7px 11px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 6px;
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .day-card-row {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--slate-100);
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 6px;
+      align-items: center;
+      font-size: var(--fs-body);
+      font-weight: 700;
+    }
+
+    .day-card-row.tappable-entry {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .day-card-row.tappable-entry:hover {
+      background-color: #F8FAFC;
+    }
+
+    .day-card-row.tappable-entry:active {
+      background-color: var(--gold-tint);
+    }
+
+    .day-card-row:last-child { border-bottom: none; }
+
+    .entry-share-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--slate-200);
+      flex-wrap: wrap;
+    }
+
+    .mini-share-btn {
+      border: 1.5px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--navy-main);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-share-btn.wa {
+      background: var(--green-soft);
+      border-color: #22C55E;
+      color: var(--green-main);
+    }
+
+    .mini-share-btn.sms {
+      background: #EBF1FA;
+      border-color: #93C5FD;
+      color: var(--navy-main);
+    }
+
+    .instant-share-box {
+      background: var(--green-soft);
+      border: 1.5px solid #22C55E;
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wa-conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #15803D;
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .passbook-sticky-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      position: sticky;
+      bottom: 72px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(246, 247, 251, 0) 0%, var(--bg-app) 35%);
+      padding-top: 8px;
+    }
+
+    /* =====================================================================
+       5. REWARD RING, BANK / BILL CARDS & RECEIPT BOX
+       ===================================================================== */
+    .refer-banner-gold {
+      background: linear-gradient(145deg, var(--gold-light) 0%, var(--gold-royal) 100%);
+      color: var(--navy-deep);
+      border: 2px solid var(--navy-main);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-gold);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ring-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 6px solid rgba(16, 47, 94, 0.25);
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .code-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .code-box-cell {
+      background: var(--slate-100);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: var(--fs-header);
+      font-weight: 800;
+      color: var(--navy-main);
+    }
+
+    .services-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 390px) {
+      .services-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .service-btn {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--slate-200);
+      padding: 9px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      min-height: 68px;
+      font-family: var(--font-sans);
+    }
+
+    .service-btn:hover {
+      border-color: var(--gold-royal);
+      background: var(--gold-tint);
+    }
+
+    .service-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--navy-main);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .toggle-row:last-child { border-bottom: none; }
+
+    .switch-input {
+      width: 42px;
+      height: 22px;
+      accent-color: var(--navy-main);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .row-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 0 var(--slate-200);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       6. FLOATING ADD BUTTON & 5-TAB PERSISTENT BOTTOM NAVIGATION
+       ===================================================================== */
+    .floating-fab {
+      position: fixed;
+      bottom: 78px;
+      right: max(14px, calc(50% - 246px));
+      z-index: 25;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-royal) 100%);
+      color: var(--navy-deep);
+      border: 2px solid var(--navy-main);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 0 var(--navy-deep), 0 10px 20px rgba(7, 20, 40, 0.25);
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .floating-fab.show { display: inline-flex; }
+    .floating-fab:active { transform: translateY(2px); }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border-top: 2px solid var(--gold-royal);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px 4px 7px;
+      gap: 3px;
+      z-index: 24;
+      box-shadow: 0 -6px 18px rgba(16, 47, 94, 0.09);
+    }
+
+    @media (min-width: 521px) {
+      .bottom-bar {
+        position: sticky;
+        left: auto;
+        transform: none;
+        border-radius: 0 0 26px 26px;
+      }
+      .floating-fab { bottom: 84px; }
+    }
+
+    .nav-tab-btn {
+      min-height: 54px;
+      min-width: 0;
+      border: 1.5px solid transparent;
+      background: transparent;
+      border-radius: var(--radius-md);
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--slate-700);
+      font-family: var(--font-sans);
+      font-size: var(--fs-nav);
+      font-weight: 700;
+      line-height: 1.1;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tab-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-main) 100%);
+      color: var(--gold-light);
+      border-color: var(--gold-royal);
+      box-shadow: 0 2px 0 var(--navy-deep);
+    }
+
+    /* =====================================================================
+       7. MODALS, EMPTY STATES & TOAST
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 40, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 470px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 2px solid var(--gold-royal);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 22px 50px rgba(7, 20, 40, 0.38);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--slate-200);
+      padding-bottom: 8px;
+    }
+
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .form-lbl {
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .form-err {
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      color: var(--red-main);
+      min-height: 15px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .preset-chip {
+      border: 1.5px solid var(--gold-royal);
+      background: var(--gold-tint);
+      color: var(--navy-main);
+      border-radius: var(--radius-sm);
+      padding: 6px 2px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 16px 12px;
+      background: var(--white);
+      border: 1.5px dashed var(--slate-300);
+      border-radius: var(--radius-md);
+      color: var(--slate-500);
+      font-size: var(--fs-body);
+      font-weight: 600;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 148px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      max-width: 92%;
+      width: max-content;
+      background: var(--navy-deep);
+      color: var(--white);
+      border: 1.5px solid var(--gold-royal);
+      border-radius: var(--radius-pill);
+      padding: 8px 15px;
+      font-size: var(--fs-caption);
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 70;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .qr-grid-7 {
+      width: 136px;
+      height: 136px;
+      margin: 4px auto;
+      background: var(--white);
+      border: 3px solid var(--navy-main);
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .qr-sq { border-radius: 2px; background: var(--slate-100); }
+    .qr-sq.on { background: var(--navy-main); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- ===================================================================
+         STICKY TOP HEADER
+         =================================================================== -->
+    <header class="top-header">
+      <div class="header-identity">
+        <div class="mono-badge" id="topMonogram">KB</div>
+        <div class="header-text-wrap">
+          <div class="header-kicker" id="topKicker">Friday, 11 Dec</div>
+          <button type="button" class="header-biz-btn" data-action="open-biz" title="Edit Business Profile">
+            <span class="header-biz-label" id="topBizName">KHATA BOHI PRO</span>
+            <span style="font-size:12px;">▾</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="demo-quick-chip" id="headerDemoToggleBtn" data-action="toggle-demo">Demo Data</button>
+        <button type="button" class="round-icon-btn" data-action="open-upi" title="Merchant UPI &amp; QR" aria-label="Merchant UPI and QR">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+        </button>
+        <button type="button" class="round-icon-btn" data-action="open-notifs" title="Notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="notifBadgeDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         MAIN SCREENS: KHATA, CASHBOOK, BALANCE, REWARD, SETTINGS
+         =================================================================== -->
+    <main class="main-area">
+      <!-- 1. KHATA SCREEN -->
+      <section class="screen-panel active" id="screen-khata" aria-label="Khata Screen">
+        <div id="khataMainListView" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="hero-navy">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="meta-text" style="color:var(--gold-light);" id="heroNetLabel">Net Balance (To Collect)</span>
+              <span class="today-pill tabular-nums" id="todayNetPill">Today Got ₹0 • Give ₹0</span>
+            </div>
+
+            <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:3px;">
+              <div class="hero-amount tabular-nums" id="heroNetBalance">₹0.00</div>
+              <span style="background:var(--green-soft);color:var(--green-main);padding:3px 9px;border-radius:var(--radius-pill);font-size:12px;font-weight:800;" id="heroCollectChip">TO COLLECT</span>
+            </div>
+
+            <div class="split-2" style="margin-top:11px;padding-top:9px;border-top:1px dashed rgba(247,223,141,0.3);">
+              <div>
+                <div class="meta-text" style="color:#E2E8F0;">Total Receivables ↓</div>
+                <div class="sub-title tabular-nums" style="color:#86EFAC;margin-top:2px;" id="totalReceivablesVal">₹0.00</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="meta-text" style="color:#E2E8F0;">Total Payables ↑</div>
+                <div class="sub-title tabular-nums" style="color:#FCA5A5;margin-top:2px;" id="totalPayablesVal">₹0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Row -->
+          <div class="split-3">
+            <button type="button" class="quick-action-tile" data-action="add-party" data-type="customer">
+              <span class="quick-action-icon">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              </span>
+              <span class="quick-action-label">Add Customer</span>
+            </button>
+            <button type="button" class="quick-action-tile" data-action="add-party" data-type="supplier">
+              <span class="quick-action-icon">
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>
+              <span class="quick-action-label">Add Supplier</span>
+            </button>
+            <button type="button" class="quick-action-tile" data-action="open-tools">
+              <span class="quick-action-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </span>
+              <span class="quick-action-label">Business Tools</span>
+            </button>
+          </div>
+
+          <!-- Customers / Suppliers Switcher -->
+          <div class="seg-bar">
+            <button type="button" class="seg-btn active" id="segCustBtn" data-action="party-tab" data-tab="customer">
+              Customers <span id="custTabCount">0</span>
+            </button>
+            <button type="button" class="seg-btn" id="segSuppBtn" data-action="party-tab" data-tab="supplier">
+              Suppliers <span id="suppTabCount">0</span>
+            </button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="search-row">
+            <input
+              type="search"
+              class="field-input"
+              id="khataSearchInput"
+              placeholder="Search by name or phone..."
+            />
+            <button type="button" class="icon-btn" data-action="sort-khata" title="Sort List">⇅</button>
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="filter-chips">
+            <button type="button" class="chip-btn active" id="chip-all" data-action="filter-khata" data-filter="all">All <span id="chipCountAll">0</span></button>
+            <button type="button" class="chip-btn" id="chip-due" data-action="filter-khata" data-filter="due">Due / You'll Get <span id="chipCountDue">0</span></button>
+            <button type="button" class="chip-btn" id="chip-settled" data-action="filter-khata" data-filter="settled">Settled / You'll Give <span id="chipCountSettled">0</span></button>
+          </div>
+
+          <!-- One-by-One Customer / Supplier Cards -->
+          <div class="stack-list" id="khataPartyList"></div>
+
+          <!-- Recent Activity List -->
+          <div class="card-white" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row-top">
+              <h2 class="section-title">Recent Activity</h2>
+              <span class="meta-text" id="recentActivityCount">0 entries</span>
+            </div>
+            <div class="stack-list" id="khataRecentActivityList"></div>
+          </div>
+
+          <!-- Load / Remove Demo Data Card -->
+          <div class="card-gold-border" style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <h2 class="section-title">Demo Data Controls</h2>
+              <p class="meta-text" id="demoBannerStatus" style="margin-top:2px;">Starts clean at ₹0.00. Load sample records or remove anytime.</p>
+            </div>
+            <div class="split-2">
+              <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="load-demo">Load Demo Data</button>
+              <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="clear-demo">Remove / Clear Demo Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Page-in-One Customer / Supplier Passbook & Ledger View -->
+        <div class="passbook-view" id="customerPassbookView">
+          <div class="passbook-head">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+              <button type="button" class="icon-btn" data-action="close-passbook" aria-label="Back">&lt;</button>
+              <div class="avatar-circle" id="pbAvatar" style="width:36px;height:36px;font-size:13px;">KB</div>
+              <div style="min-width:0;">
+                <div class="sub-title" id="pbName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Party</div>
+                <div class="meta-text" id="pbPhone">+91 —</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <a id="pbCallBtn" href="tel:" class="icon-btn" aria-label="Call Party">📞</a>
+              <button type="button" class="icon-btn" data-action="edit-party" aria-label="Party Menu">⋮</button>
+            </div>
+          </div>
+
+          <div class="card-gold-border" style="text-align:center;">
+            <div class="meta-text" id="pbBalanceLabel">Settled</div>
+            <div class="hero-amount tabular-nums" id="pbBalanceAmount">₹0.00</div>
+            <button type="button" class="due-badge-btn" data-action="toggle-due">
+              <span>🕒</span>
+              <span id="pbDueDateLabel">Set Due Date</span>
+            </button>
+          </div>
+
+          <div class="bar-3">
+            <button type="button" class="bar-3-btn" data-action="remind-party">💬 Remind</button>
+            <button type="button" class="bar-3-btn" data-action="party-upi">▦ UPI QR</button>
+            <button type="button" class="bar-3-btn" data-action="party-statement">📄 Statement</button>
+          </div>
+
+          <div class="row-top">
+            <span class="meta-text" id="pbCountText">0 entries • Tap any row to share</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-share-btn wa" data-action="share-all-entries">💬 Share All</button>
+              <div class="pill-switch">
+                <button type="button" class="pill-switch-btn active" id="pbPassbookTab" data-action="pb-mode" data-mode="passbook">Passbook</button>
+                <button type="button" class="pill-switch-btn" id="pbLedgerTab" data-action="pb-mode" data-mode="ledger">Ledger</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pbEntriesList"></div>
+
+          <div class="passbook-sticky-pair">
+            <button type="button" class="btn-tactile btn-red-3d btn-26-action" data-action="open-entry" data-side="gave">↑ Gave ₹</button>
+            <button type="button" class="btn-tactile btn-green-3d btn-26-action" data-action="open-entry" data-side="got">↓ Got ₹</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CASHBOOK SCREEN -->
+      <section class="screen-panel" id="screen-cashbook" aria-label="Cashbook Screen">
+        <div class="hero-navy">
+          <div class="meta-text" style="color:var(--gold-light);">Cash in hand</div>
+          <div class="hero-amount tabular-nums" id="cbCashInHand">₹0.00</div>
+          <div class="meta-text" style="color:#E2E8F0;" id="cbCashUpiSplit">Cash ₹0.00 • UPI ₹0.00</div>
+
+          <div class="split-2" style="margin-top:11px;padding-top:9px;border-top:1px dashed rgba(247,223,141,0.3);">
+            <div>
+              <div class="meta-text" style="color:#FCA5A5;">↑ Out today</div>
+              <div class="sub-title tabular-nums" style="color:#FFFFFF;margin-top:2px;" id="cbOutToday">₹0.00</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="meta-text" style="color:#86EFAC;">↓ In today</div>
+              <div class="sub-title tabular-nums" style="color:#FFFFFF;margin-top:2px;" id="cbInToday">₹0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <button type="button" class="btn-tactile btn-red-3d" data-action="open-cash" data-dir="out">↑ Money out</button>
+          <button type="button" class="btn-tactile btn-green-3d" data-action="open-cash" data-dir="in">↓ Money in</button>
+        </div>
+
+        <div class="card-white" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="row-top">
+            <h2 class="section-title">Entries</h2>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div class="pill-switch">
+                <button type="button" class="pill-switch-btn active" id="cbViewPassbook" data-action="cb-view" data-mode="passbook">Passbook</button>
+                <button type="button" class="pill-switch-btn" id="cbViewLedger" data-action="cb-view" data-mode="ledger">Ledger</button>
+              </div>
+              <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="cb-statement">Statement</button>
+            </div>
+          </div>
+
+          <input
+            type="search"
+            class="field-input"
+            id="cbSearchInput"
+            placeholder="Search remark or payment mode..."
+          />
+
+          <div class="filter-chips">
+            <button type="button" class="chip-btn active" id="cbChipAll" data-action="cb-filter" data-filter="all">All</button>
+            <button type="button" class="chip-btn" id="cbChipCash" data-action="cb-filter" data-filter="Cash">Cash</button>
+            <button type="button" class="chip-btn" id="cbChipUpi" data-action="cb-filter" data-filter="UPI">UPI</button>
+          </div>
+
+          <div id="cbEntriesContainer"></div>
+        </div>
+      </section>
+
+      <!-- 3. BALANCE SCREEN (WALLET, LINKED BANKS, TRANSFERS & BILLS) -->
+      <section class="screen-panel" id="screen-balance" aria-label="Balance Screen">
+        <div class="hero-navy">
+          <div class="row-top">
+            <span class="meta-text" style="color:var(--gold-light);">Wallet Balance</span>
+            <span class="today-pill tabular-nums" id="balCashbackPill">Cashback ₹0.00</span>
+          </div>
+          <div class="hero-amount tabular-nums" id="balWalletAmount">₹0.00</div>
+          <div class="split-2" style="margin-top:11px;">
+            <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="open-topup">+ Add Money</button>
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="open-bill" data-service="Mobile">Recharge / Pay Bill</button>
+          </div>
+        </div>
+
+        <!-- Linked Bank Accounts -->
+        <div class="card-gold-border" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="row-top">
+            <div>
+              <h2 class="section-title">Linked Bank Accounts</h2>
+              <p class="meta-text">Add bank, Check Balance (M-PIN 1234) &amp; Transfer</p>
+            </div>
+            <button type="button" class="btn-tactile btn-navy-3d btn-sm" data-action="open-add-bank">+ Add Bank Account</button>
+          </div>
+          <div class="stack-list" id="linkedBanksContainer"></div>
+        </div>
+
+        <!-- Recharge & Bill Payments -->
+        <div class="card-white" style="display:flex;flex-direction:column;gap:9px;">
+          <div>
+            <h2 class="section-title">Recharge &amp; Bill Payments</h2>
+            <p class="meta-text">Instant bill payment with M-PIN verification &amp; receipt</p>
+          </div>
+          <div class="services-4">
+            <button type="button" class="service-btn" data-action="open-bill" data-service="Mobile">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span class="quick-action-label">Mobile</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="DTH">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+              <span class="quick-action-label">DTH</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="Electricity">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span class="quick-action-label">Electricity</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="Broadband">
+              <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span class="quick-action-label">Broadband</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="FASTag">
+              <svg viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+              <span class="quick-action-label">FASTag</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="Gas">
+              <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span class="quick-action-label">Gas</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="Credit Card">
+              <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <span class="quick-action-label">Credit Card</span>
+            </button>
+            <button type="button" class="service-btn" data-action="open-bill" data-service="More Bills">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="quick-action-label">More Bills</span>
+            </button>
+          </div>
+          <div class="stack-list" id="billReceiptsContainer"></div>
+        </div>
+      </section>
+
+      <!-- 4. REWARD SCREEN -->
+      <section class="screen-panel" id="screen-reward" aria-label="Reward Screen">
+        <h2 class="section-title">Reward &amp; Referral</h2>
+
+        <div class="refer-banner-gold">
+          <div>
+            <div class="meta-text" style="color:var(--navy-main);">Refer a shop</div>
+            <div class="section-title" style="color:var(--navy-deep);margin-top:2px;">Get Khata Bohi Pro free</div>
+            <div class="meta-text" style="color:var(--slate-900);margin-top:4px;">Invite fellow shopkeepers &amp; unlock rewards.</div>
+          </div>
+          <div class="ring-badge">
+            <span class="section-title tabular-nums" id="referCountRing">0</span>
+            <span class="meta-text">of 12</span>
+          </div>
+        </div>
+
+        <div class="card-white">
+          <div class="meta-text">Your referral code</div>
+          <div class="code-boxes" id="referCodeBoxes"></div>
+          <div class="meta-text" id="referInviteUrlText" style="margin-bottom:9px;">https://khatabohi.app/r/KBP884</div>
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="copy-refer">📋 Copy Link</button>
+            <button type="button" class="btn-tactile btn-navy-3d btn-sm" data-action="open-upi">▦ QR Code</button>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <button type="button" class="btn-tactile btn-green-3d" data-action="wa-refer">💬 Refer on WhatsApp</button>
+          <button type="button" class="btn-tactile btn-gold-3d" data-action="claim-refer">+ Claim Reward</button>
+        </div>
+
+        <div class="card-white">
+          <div class="row-top">
+            <span class="meta-text">Total Reward Balance</span>
+            <strong class="section-title tabular-nums text-credit" id="referEarningsVal">₹0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS SCREEN -->
+      <section class="screen-panel" id="screen-settings" aria-label="Settings Screen">
+        <h2 class="section-title">Settings</h2>
+
+        <div class="card-white" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="row-top">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar-circle" id="settingsAvatar">KB</div>
+              <div>
+                <div class="sub-title" id="settingsOwnerName">Kalayan Banda</div>
+                <div class="meta-text" id="settingsEmailPhone">Tap Edit to set WhatsApp &amp; UPI ID</div>
+              </div>
+            </div>
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="open-biz">✎ Edit</button>
+          </div>
+          <div class="row-top" style="padding-top:8px;border-top:1px solid var(--slate-100);">
+            <span class="meta-text">₹ UPI ID: <strong id="settingsUpiDisplay">Not configured</strong></span>
+            <button type="button" class="chip-btn" data-action="open-upi">Set / QR</button>
+          </div>
+        </div>
+
+        <!-- Custom Bodo + English Voice Alerts -->
+        <div class="card-white" style="display:flex;flex-direction:column;gap:7px;">
+          <div class="row-top">
+            <h3 class="sub-title">Custom Voice Alerts</h3>
+            <span class="demo-pill">Bodo + English</span>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="sub-title">Auto-Send Receipt to Customer WhatsApp</div>
+              <div class="meta-text">Automatically launch customer WhatsApp on Got ₹ / Gave ₹</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="autoWhatsappToggleSetting" checked />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="sub-title">Money Received Alert</div>
+              <div class="meta-text">Announce when money or installment is received</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="voiceOnReceived" checked />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="sub-title">Money Debit Alert</div>
+              <div class="meta-text">Announce when money is given, spent, or debited</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="voiceOnDebit" checked />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="sub-title">Customer Added Alert</div>
+              <div class="meta-text">Announce when a new customer or supplier is added</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="voiceOnCustomerAdd" checked />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="sub-title">Notifications Alert</div>
+              <div class="meta-text">Speak reminders, bank checks &amp; system alerts</div>
+            </div>
+            <input type="checkbox" class="switch-input" id="voiceOnNotifications" checked />
+          </div>
+
+          <div class="form-col" style="margin-top:5px;">
+            <label class="form-lbl" for="voiceLanguageSelect">Voice Language Mode</label>
+            <select class="field-select" id="voiceLanguageSelect">
+              <option value="bodo-en">Bodo + English</option>
+              <option value="bodo">Bodo Only</option>
+              <option value="en">English Only</option>
+            </select>
+          </div>
+
+          <div class="form-col">
+            <label class="form-lbl" for="customBodoReceivedTpl">Bodo Received Template ({amount}, {party})</label>
+            <input type="text" class="field-input" id="customBodoReceivedTpl" />
+          </div>
+
+          <div class="form-col">
+            <label class="form-lbl" for="customBodoDebitTpl">Bodo Debit Template ({amount}, {party})</label>
+            <input type="text" class="field-input" id="customBodoDebitTpl" />
+          </div>
+
+          <div class="form-col">
+            <label class="form-lbl" for="customBodoAddTpl">Bodo Customer Added Template ({party})</label>
+            <input type="text" class="field-input" id="customBodoAddTpl" />
+          </div>
+
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-green-3d btn-sm" data-action="test-voice" data-vtype="received">🔊 Test Received</button>
+            <button type="button" class="btn-tactile btn-red-3d btn-sm" data-action="test-voice" data-vtype="debit">🔊 Test Debit</button>
+          </div>
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-navy-3d btn-sm" data-action="test-voice" data-vtype="customer_add">🔊 Test Customer Added</button>
+            <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="test-voice" data-vtype="notification">🔊 Test Notifications</button>
+          </div>
+        </div>
+
+        <!-- M-PIN, Demo & JSON Backup / Restore -->
+        <div class="card-white" style="display:flex;flex-direction:column;gap:9px;">
+          <h3 class="sub-title">Security, Demo &amp; JSON Backup</h3>
+          <div class="meta-text" id="lastBackupLabel">Last Backup: Never</div>
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="import-json">Restore JSON</button>
+            <button type="button" class="btn-tactile btn-navy-3d btn-sm" data-action="export-json">Backup JSON</button>
+          </div>
+          <input type="file" id="restoreJsonFile" accept="application/json,.json" style="display:none;" />
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="load-demo">Load Demo Data</button>
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="clear-demo">Remove / Clear Demo Data</button>
+          </div>
+          <div class="split-2">
+            <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="open-mpin">Change M-PIN</button>
+            <button type="button" class="btn-tactile btn-red-3d btn-sm" data-action="open-reset">Reset All (₹0)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Single Floating "+ Add Customer" Button -->
+    <button type="button" class="floating-fab show" id="khataFloatingFab" data-action="fab-add">
+      <span id="khataFloatingFabLabel">+ Add Customer</span>
+    </button>
+
+    <!-- Persistent 5-Tab Bottom Navigation -->
+    <nav class="bottom-bar" aria-label="Bottom Navigation">
+      <button type="button" class="nav-tab-btn active" id="tab-khata" data-nav="khata">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Khata</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-cashbook" data-nav="cashbook">
+        <svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span>Cashbook</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-balance" data-nav="balance">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Balance</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-reward" data-nav="reward">
+        <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>Reward</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-settings" data-nav="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================
+       MODALS
+       =================================================================== -->
+  <!-- Add / Edit Customer or Supplier -->
+  <div class="modal-overlay" id="partyModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="partyModalTitle">Add Customer</h3>
+        <button type="button" class="icon-btn" data-close="partyModal">✕</button>
+      </div>
+      <form id="partyForm" novalidate>
+        <input type="hidden" id="partyIdField" />
+        <div class="form-col">
+          <label class="form-lbl" for="partyTypeField">Account Type</label>
+          <select class="field-select" id="partyTypeField">
+            <option value="customer">Customer</option>
+            <option value="supplier">Supplier</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="partyNameField">Name *</label>
+          <input type="text" class="field-input" id="partyNameField" placeholder="Enter full name" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="partyPhoneField">Phone Number *</label>
+          <input type="tel" class="field-input" id="partyPhoneField" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="split-2">
+          <div class="form-col">
+            <label class="form-lbl" for="partyOpeningField">Opening Balance (₹)</label>
+            <input type="number" step="0.01" min="0" class="field-input" id="partyOpeningField" placeholder="0.00" />
+          </div>
+          <div class="form-col">
+            <label class="form-lbl" for="partySideField">Balance Side</label>
+            <select class="field-select" id="partySideField">
+              <option value="gave">To collect / Gave (₹)</option>
+              <option value="got">To pay / Got (₹)</option>
+            </select>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset-target="partyOpeningField" data-preset-val="100">₹100</button>
+          <button type="button" class="preset-chip" data-preset-target="partyOpeningField" data-preset-val="500">₹500</button>
+          <button type="button" class="preset-chip" data-preset-target="partyOpeningField" data-preset-val="1000">₹1000</button>
+          <button type="button" class="preset-chip" data-preset-target="partyOpeningField" data-preset-val="2000">₹2000</button>
+          <button type="button" class="preset-chip" data-preset-target="partyOpeningField" data-preset-val="5000">₹5000</button>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="partyUpiField">Party UPI ID (Optional)</label>
+          <input type="text" class="field-input" id="partyUpiField" placeholder="party@upi" />
+        </div>
+        <div class="form-err" id="partyFormErr"></div>
+        <div class="split-2" id="partyDeleteRow" style="display:none;margin-bottom:8px;">
+          <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="settle-party">Settle ₹0</button>
+          <button type="button" class="btn-tactile btn-red-3d btn-sm" data-action="delete-party">Delete Party</button>
+        </div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Save Party</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gave / Got Entry Modal -->
+  <div class="modal-overlay" id="entryModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="entryModalTitle">Record Entry</h3>
+        <button type="button" class="icon-btn" data-close="entryModal">✕</button>
+      </div>
+      <form id="entryForm" novalidate>
+        <input type="hidden" id="entrySideField" />
+        <div class="form-col" id="entryPartySelectWrap" style="display:none;">
+          <label class="form-lbl" for="entryPartyField">Select Party *</label>
+          <select class="field-select" id="entryPartyField"></select>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="entryAmountField">Amount (₹) *</label>
+          <input type="number" step="0.01" min="0.01" class="field-input" id="entryAmountField" placeholder="0.00" required />
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset-target="entryAmountField" data-preset-val="100">₹100</button>
+          <button type="button" class="preset-chip" data-preset-target="entryAmountField" data-preset-val="500">₹500</button>
+          <button type="button" class="preset-chip" data-preset-target="entryAmountField" data-preset-val="1000">₹1000</button>
+          <button type="button" class="preset-chip" data-preset-target="entryAmountField" data-preset-val="2000">₹2000</button>
+          <button type="button" class="preset-chip" data-preset-target="entryAmountField" data-preset-val="5000">₹5000</button>
+        </div>
+        <div class="split-2">
+          <div class="form-col">
+            <label class="form-lbl" for="entryModeField">Payment Mode</label>
+            <select class="field-select" id="entryModeField">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Installment">Installment</option>
+              <option value="Bank">Bank</option>
+            </select>
+          </div>
+          <div class="form-col">
+            <label class="form-lbl" for="entryDateField">Date</label>
+            <input type="date" class="field-input" id="entryDateField" required />
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="entryNoteField">Note / Remark</label>
+          <input type="text" class="field-input" id="entryNoteField" placeholder="e.g. Money received, installment, udhar" />
+        </div>
+        <div class="instant-share-box">
+          <div class="row-top">
+            <span class="wa-conn-badge">● Customer WhatsApp</span>
+            <span class="meta-text" id="entryPartyPhonePreview" style="color:var(--green-main);font-weight:800;">+91 —</span>
+          </div>
+          <div class="row-top" style="margin-top:2px;">
+            <label class="form-lbl" for="entryCustomerPhoneField" style="color:var(--navy-main);">WhatsApp Mobile (+91)</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--navy-main);cursor:pointer;">
+              <input type="checkbox" id="entryAutoWaCheckbox" checked style="accent-color:#15803D;width:16px;height:16px;" />
+              <span>Auto-Open WhatsApp</span>
+            </label>
+          </div>
+          <input type="tel" class="field-input" id="entryCustomerPhoneField" placeholder="Enter 10-digit WhatsApp number" />
+        </div>
+        <div class="form-err" id="entryFormErr"></div>
+        <button type="submit" id="entrySubmitBtn" class="btn-tactile btn-green-3d btn-26-action" data-submit-mode="whatsapp">
+          ↓ Save Got ₹
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Updated Balance / Single & All Entry WhatsApp Share Modal -->
+  <div class="modal-overlay" id="balanceShareModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="balanceShareModalTitle">Updated Balance</h3>
+        <button type="button" class="icon-btn" data-close="balanceShareModal">✕</button>
+      </div>
+      <div class="row-card" id="balanceShareCard"></div>
+      <button type="button" class="btn-tactile btn-white-3d" style="width:100%;" data-action="copy-receipt">
+        📋 Copy Summary
+      </button>
+      <a id="instantWaLink" href="https://api.whatsapp.com/send" target="_top" rel="noopener noreferrer" class="btn-wa-26" data-action="share-wa-receipt">
+        💬 WhatsApp
+      </a>
+      <div class="form-col" style="margin-top:2px;margin-bottom:2px;">
+        <label class="form-lbl" for="shareRecipientPhoneField">Customer WhatsApp Number (+91)</label>
+        <input type="tel" class="field-input" id="shareRecipientPhoneField" placeholder="e.g. 9401868500" />
+      </div>
+      <div class="form-col" style="margin-bottom:2px;">
+        <label class="form-lbl" for="balanceShareTextarea">Message Preview (Editable)</label>
+        <textarea class="field-textarea" id="balanceShareTextarea"></textarea>
+      </div>
+      <div class="split-2">
+        <a id="shareSmsAnchor" href="sms:" class="btn-tactile btn-navy-3d btn-sm" data-action="share-sms-receipt">📩 Send SMS</a>
+        <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="replay-voice">🔊 Voice Alert</button>
+      </div>
+      <button type="button" id="deleteSingleEntryBtn" class="btn-tactile btn-red-3d btn-sm" style="width:100%;display:none;" data-action="delete-single-entry">
+        🗑️ Delete This Entry
+      </button>
+    </div>
+  </div>
+
+  <!-- Cashbook Money In / Out Modal -->
+  <div class="modal-overlay" id="cashModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="cashModalTitle">Money in</h3>
+        <button type="button" class="icon-btn" data-close="cashModal">✕</button>
+      </div>
+      <form id="cashForm" novalidate>
+        <input type="hidden" id="cashDirField" />
+        <div class="form-col">
+          <label class="form-lbl" for="cashAmountField">Amount (₹) *</label>
+          <input type="number" step="0.01" min="0.01" class="field-input" id="cashAmountField" placeholder="0.00" required />
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset-target="cashAmountField" data-preset-val="100">₹100</button>
+          <button type="button" class="preset-chip" data-preset-target="cashAmountField" data-preset-val="500">₹500</button>
+          <button type="button" class="preset-chip" data-preset-target="cashAmountField" data-preset-val="1000">₹1000</button>
+          <button type="button" class="preset-chip" data-preset-target="cashAmountField" data-preset-val="2000">₹2000</button>
+          <button type="button" class="preset-chip" data-preset-target="cashAmountField" data-preset-val="5000">₹5000</button>
+        </div>
+        <div class="split-2">
+          <div class="form-col">
+            <label class="form-lbl" for="cashModeField">Mode</label>
+            <select class="field-select" id="cashModeField">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+            </select>
+          </div>
+          <div class="form-col">
+            <label class="form-lbl" for="cashDateField">Date</label>
+            <input type="date" class="field-input" id="cashDateField" required />
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="cashNoteField">Quick Note / Remark *</label>
+          <input type="text" class="field-input" id="cashNoteField" placeholder="e.g. Shop sale, expense, khata collection" required />
+        </div>
+        <div class="form-err" id="cashFormErr"></div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Save Cashbook Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Business & Profile Modal -->
+  <div class="modal-overlay" id="businessModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Business &amp; UPI Profile</h3>
+        <button type="button" class="icon-btn" data-close="businessModal">✕</button>
+      </div>
+      <form id="businessForm" novalidate>
+        <div class="form-col">
+          <label class="form-lbl" for="bizNameField">Business Name *</label>
+          <input type="text" class="field-input" id="bizNameField" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="bizOwnerField">Owner Name</label>
+          <input type="text" class="field-input" id="bizOwnerField" />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="bizPhoneField">WhatsApp / Mobile Number</label>
+          <input type="tel" class="field-input" id="bizPhoneField" placeholder="10-digit number" />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="bizUpiField">Merchant UPI ID</label>
+          <input type="text" class="field-input" id="bizUpiField" placeholder="merchant@upi" />
+        </div>
+        <div class="form-err" id="bizFormErr"></div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- UPI QR Modal -->
+  <div class="modal-overlay" id="upiQrModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="upiModalTitle">UPI Payment QR</h3>
+        <button type="button" class="icon-btn" data-close="upiQrModal">✕</button>
+      </div>
+      <div class="qr-grid-7" id="upiQrMatrix"></div>
+      <div class="row-card">
+        <div class="row-top"><span class="meta-text">UPI ID</span><strong id="upiModalIdText">Not configured</strong></div>
+        <div class="row-top"><span class="meta-text">Amount</span><strong id="upiModalAmtText">₹0.00</strong></div>
+      </div>
+      <div class="form-col">
+        <label class="form-lbl" for="upiQuickEditField">Update Merchant UPI ID</label>
+        <input type="text" class="field-input" id="upiQuickEditField" placeholder="merchant@upi" />
+      </div>
+      <div class="split-2">
+        <button type="button" class="btn-tactile btn-white-3d btn-sm" data-action="save-upi">Save UPI ID</button>
+        <button type="button" class="btn-tactile btn-green-3d btn-sm" data-action="log-upi-in">Log ₹100 UPI In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Bank Account Modal -->
+  <div class="modal-overlay" id="addBankModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Add Bank Account</h3>
+        <button type="button" class="icon-btn" data-close="addBankModal">✕</button>
+      </div>
+      <form id="addBankForm" novalidate>
+        <div class="form-col">
+          <label class="form-lbl" for="bankTitleField">Bank Name *</label>
+          <input type="text" class="field-input" id="bankTitleField" placeholder="e.g. State Bank of India, HDFC" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="bankHolderField">Account Holder Name *</label>
+          <input type="text" class="field-input" id="bankHolderField" placeholder="Full account holder name" required />
+        </div>
+        <div class="split-2">
+          <div class="form-col">
+            <label class="form-lbl" for="bankAccNumField">Account Number *</label>
+            <input type="text" inputmode="numeric" class="field-input" id="bankAccNumField" placeholder="e.g. 389401224321" required />
+          </div>
+          <div class="form-col">
+            <label class="form-lbl" for="bankIfscField">IFSC Code *</label>
+            <input type="text" class="field-input" id="bankIfscField" placeholder="e.g. SBIN0001234" required />
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="bankBalField">Opening Balance (₹)</label>
+          <input type="number" step="0.01" min="0" class="field-input" id="bankBalField" placeholder="0.00" />
+        </div>
+        <div class="form-err" id="bankFormErr"></div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Link Bank Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bank Check Balance & Transfer Modal -->
+  <div class="modal-overlay" id="bankActionModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="bankActionTitle">Bank Account</h3>
+        <button type="button" class="icon-btn" data-close="bankActionModal">✕</button>
+      </div>
+      <input type="hidden" id="activeBankIdField" />
+      <div class="row-card" id="bankActionSummary"></div>
+      <div class="form-col">
+        <label class="form-lbl" for="bankVerifyMpinField">Enter 4-Digit M-PIN (Default 1234)</label>
+        <input type="password" inputmode="numeric" maxlength="6" class="field-input" id="bankVerifyMpinField" placeholder="1234" />
+      </div>
+      <button type="button" class="btn-tactile btn-navy-3d btn-sm" style="width:100%;" data-action="check-bank-bal">Check Balance (M-PIN)</button>
+      <div class="form-col" style="margin-top:6px;">
+        <label class="form-lbl" for="bankTransferAmtField">Transfer Amount (₹)</label>
+        <input type="number" step="0.01" min="0.01" class="field-input" id="bankTransferAmtField" placeholder="0.00" />
+      </div>
+      <div class="split-2">
+        <button type="button" class="btn-tactile btn-green-3d btn-sm" data-action="transfer-bank" data-dir="bank-to-wallet">Bank → Wallet</button>
+        <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="transfer-bank" data-dir="wallet-to-bank">Wallet → Bank</button>
+      </div>
+      <div class="form-err" id="bankActionErr"></div>
+    </div>
+  </div>
+
+  <!-- Wallet Top-Up Modal -->
+  <div class="modal-overlay" id="walletTopUpModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Add Money to Wallet (₹)</h3>
+        <button type="button" class="icon-btn" data-close="walletTopUpModal">✕</button>
+      </div>
+      <form id="walletTopUpForm" novalidate>
+        <div class="form-col">
+          <label class="form-lbl" for="topUpAmountField">Amount (₹) *</label>
+          <input type="number" step="0.01" min="1" class="field-input" id="topUpAmountField" placeholder="0.00" required />
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset-target="topUpAmountField" data-preset-val="100">₹100</button>
+          <button type="button" class="preset-chip" data-preset-target="topUpAmountField" data-preset-val="500">₹500</button>
+          <button type="button" class="preset-chip" data-preset-target="topUpAmountField" data-preset-val="1000">₹1000</button>
+          <button type="button" class="preset-chip" data-preset-target="topUpAmountField" data-preset-val="2000">₹2000</button>
+          <button type="button" class="preset-chip" data-preset-target="topUpAmountField" data-preset-val="5000">₹5000</button>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="topUpSourceField">Source</label>
+          <select class="field-select" id="topUpSourceField">
+            <option value="UPI">UPI</option>
+            <option value="Bank">Linked Bank</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+        <div class="form-err" id="topUpErr"></div>
+        <button type="submit" class="btn-tactile btn-green-3d" style="width:100%;">Add Money</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recharge & Bill Payment Modal -->
+  <div class="modal-overlay" id="billPaymentModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title" id="billModalTitle">Recharge &amp; Bill Payment</h3>
+        <button type="button" class="icon-btn" data-close="billPaymentModal">✕</button>
+      </div>
+      <form id="billPaymentForm" novalidate>
+        <div class="form-col">
+          <label class="form-lbl" for="billServiceField">Service</label>
+          <select class="field-select" id="billServiceField">
+            <option value="Mobile">Mobile</option>
+            <option value="DTH">DTH</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Broadband">Broadband</option>
+            <option value="FASTag">FASTag</option>
+            <option value="Gas">Gas</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="More Bills">More Bills</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="billOperatorField">Operator / Biller *</label>
+          <input type="text" class="field-input" id="billOperatorField" placeholder="e.g. Jio, Airtel, APDCL, Tata Play" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="billConsumerField">Mobile / Consumer / Account Number *</label>
+          <input type="text" class="field-input" id="billConsumerField" placeholder="Enter number or consumer ID" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="billAmountField">Amount (₹) *</label>
+          <input type="number" step="0.01" min="1" class="field-input" id="billAmountField" placeholder="0.00" required />
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset-target="billAmountField" data-preset-val="199">₹199</button>
+          <button type="button" class="preset-chip" data-preset-target="billAmountField" data-preset-val="299">₹299</button>
+          <button type="button" class="preset-chip" data-preset-target="billAmountField" data-preset-val="599">₹599</button>
+          <button type="button" class="preset-chip" data-preset-target="billAmountField" data-preset-val="999">₹999</button>
+          <button type="button" class="preset-chip" data-preset-target="billAmountField" data-preset-val="1500">₹1500</button>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="billFundingField">Payment Source</label>
+          <select class="field-select" id="billFundingField">
+            <option value="wallet">Wallet Balance</option>
+            <option value="auto-topup">Auto Top-Up Wallet via UPI &amp; Pay</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="billMpinField">Confirm 4-Digit M-PIN (Default 1234) *</label>
+          <input type="password" inputmode="numeric" maxlength="6" class="field-input" id="billMpinField" placeholder="1234" required />
+        </div>
+        <div class="form-err" id="billFormErr"></div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Pay Bill (₹)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Instant Bill Receipt Modal -->
+  <div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Instant Payment Receipt</h3>
+        <button type="button" class="icon-btn" data-close="receiptModal">✕</button>
+      </div>
+      <div class="row-card" id="receiptDetailsBox"></div>
+      <button type="button" class="btn-tactile btn-navy-3d btn-sm" style="width:100%;" data-close="receiptModal">Done</button>
+    </div>
+  </div>
+
+  <!-- Business Tools / Notifications / M-PIN / Reset Modals -->
+  <div class="modal-overlay" id="businessToolsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Business Tools</h3>
+        <button type="button" class="icon-btn" data-close="businessToolsModal">✕</button>
+      </div>
+      <button type="button" class="btn-tactile btn-green-3d btn-sm" data-action="tool-entry" data-side="got">+ Record Got Entry (₹)</button>
+      <button type="button" class="btn-tactile btn-red-3d btn-sm" data-action="tool-entry" data-side="gave">+ Record Gave Entry (₹)</button>
+      <button type="button" class="btn-tactile btn-gold-3d btn-sm" data-action="tool-upi">📲 UPI Payment QR</button>
+      <button type="button" class="btn-tactile btn-navy-3d btn-sm" data-action="tool-balance">🏦 Linked Banks &amp; Bill Payments</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="notificationsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Notifications</h3>
+        <button type="button" class="icon-btn" data-close="notificationsModal">✕</button>
+      </div>
+      <div class="stack-list" id="notificationsListBox"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="changeMpinModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Change M-PIN</h3>
+        <button type="button" class="icon-btn" data-close="changeMpinModal">✕</button>
+      </div>
+      <form id="changeMpinForm" novalidate>
+        <div class="form-col">
+          <label class="form-lbl" for="oldMpinField">Current M-PIN (Default 1234) *</label>
+          <input type="password" inputmode="numeric" maxlength="6" class="field-input" id="oldMpinField" required />
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="newMpinField">New M-PIN (4–6 digits) *</label>
+          <input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" class="field-input" id="newMpinField" required />
+        </div>
+        <div class="form-err" id="changeMpinErr"></div>
+        <button type="submit" class="btn-tactile btn-navy-3d" style="width:100%;">Update M-PIN</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="resetConfirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="section-title">Reset All Data to ₹0.00?</h3>
+        <button type="button" class="icon-btn" data-close="resetConfirmModal">✕</button>
+      </div>
+      <p class="meta-text">This resets all parties, khata entries, cashbook entries, bank accounts, bills, and notifications to ₹0.00.</p>
+      <div class="split-2">
+        <button type="button" class="btn-tactile btn-white-3d btn-sm" data-close="resetConfirmModal">Cancel</button>
+        <button type="button" class="btn-tactile btn-red-3d btn-sm" data-action="confirm-reset">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. LOCAL STORAGE PERSISTENCE & ZERO-STATE DEFINITION
+         ===================================================================== */
+      const DB_KEY = 'KHATA_BOHI_PRO_V9_ZERO';
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function setText(id, val) {
+        const el = $(id);
+        if (el) el.textContent = String(val ?? '');
+      }
+
+      function hashPinSync(pin) {
+        const s = String(pin || '').trim();
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < s.length; i++) {
+          const c = s.charCodeAt(i);
+          h1 ^= c;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (c + i * 7);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+      }
+
+      function createZeroState() {
+        return {
+          profile: {
+            businessName: 'KHATA BOHI PRO',
+            ownerName: 'Kalayan Banda',
+            phone: '',
+            upiId: '',
+            lastBackupAt: ''
+          },
+          security: {
+            mpinHash: hashPinSync('1234'),
+            failedAttempts: 0,
+            lockUntil: 0
+          },
+          voice: {
+            onReceived: true,
+            onDebit: true,
+            onCustomerAdd: true,
+            onNotifications: true,
+            langMode: 'bodo-en',
+            autoWhatsapp: true,
+            instantShareMode: 'whatsapp',
+            bodoReceivedTpl: '{amount} रां मोनबाय ({party})',
+            bodoDebitTpl: '{amount} रां बोखाबाय ({party})',
+            bodoAddTpl: 'गोदान गाहाम राहा {party} दाजाबाय'
+          },
+          parties: [],
+          entries: [],
+          cashbook: [],
+          banks: [],
+          wallet: {
+            balance: 0,
+            cashback: 0,
+            bills: []
+          },
+          referral: {
+            code: 'KBP884',
+            claimedCount: 0,
+            earnings: 0
+          },
+          notifications: []
+        };
+      }
+
+      let db = createZeroState();
+      let currentTab = 'khata';
+      let currentPartyTab = 'customer';
+      let currentKhataFilter = 'all';
+      let currentKhataSort = 'name';
+      let selectedPartyId = null;
+      let passbookMode = 'passbook';
+      let cashbookViewMode = 'passbook';
+      let cashbookFilter = 'all';
+      let lastBalanceShareText = '';
+      let lastBalanceSharePhone = '';
+      let lastSharePartyId = null;
+      let lastShareEntryId = null;
+      let lastReceiptVoicePayload = null;
+      let toastTimer = null;
+
+      function loadDb() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (!raw) {
+            db = createZeroState();
+            saveDb();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          const def = createZeroState();
+          db = {
+            ...def,
+            ...parsed,
+            profile: { ...def.profile, ...(parsed && parsed.profile ? parsed.profile : {}) },
+            security: { ...def.security, ...(parsed && parsed.security ? parsed.security : {}) },
+            voice: { ...def.voice, ...(parsed && parsed.voice ? parsed.voice : {}) },
+            parties: Array.isArray(parsed && parsed.parties) ? parsed.parties : [],
+            entries: Array.isArray(parsed && parsed.entries) ? parsed.entries : [],
+            cashbook: Array.isArray(parsed && parsed.cashbook) ? parsed.cashbook : [],
+            banks: Array.isArray(parsed && parsed.banks) ? parsed.banks : [],
+            wallet: {
+              ...def.wallet,
+              ...(parsed && parsed.wallet ? parsed.wallet : {}),
+              bills: Array.isArray(parsed && parsed.wallet && parsed.wallet.bills) ? parsed.wallet.bills : []
+            },
+            referral: { ...def.referral, ...(parsed && parsed.referral ? parsed.referral : {}) },
+            notifications: Array.isArray(parsed && parsed.notifications) ? parsed.notifications : []
+          };
+          if (!db.security.mpinHash) db.security.mpinHash = hashPinSync('1234');
+        } catch (_e) {
+          db = createZeroState();
+        }
+      }
+
+      function saveDb() {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+        } catch (_e) {
+          showToast('Storage limit reached — export JSON backup.');
+        }
+      }
+
+      function showToast(msg) {
+        const el = $('toastBox');
+        if (!el || !msg) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2800);
+      }
+
+      function pushNotification(type, title, detail, amount = 0) {
+        db.notifications.unshift({
+          id: 'ntf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          type,
+          title,
+          detail,
+          amount,
+          at: new Date().toISOString(),
+          unread: true
+        });
+        if (db.notifications.length > 60) {
+          db.notifications.length = 60;
+        }
+      }
+
+      /* =====================================================================
+         2. FORMATTING, SHARING & BODO + ENGLISH VOICE ALERTS
+         ===================================================================== */
+      function fmtRs(val, dec = 2) {
+        const n = Number(val) || 0;
+        return '₹' + n.toLocaleString('en-IN', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function fmtDate(iso) {
+        const d = iso ? new Date(iso) : new Date();
+        if (isNaN(d.getTime())) return todayISO();
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function fmtTime(iso) {
+        const d = iso ? new Date(iso) : new Date();
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeWaPhone(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.length === 10) return '91' + digits;
+        if (digits.length === 11 && digits.startsWith('0')) return '91' + digits.slice(1);
+        if (digits.startsWith('91') && digits.length === 12) return digits;
+        if (digits.length > 10) return '91' + digits.slice(-10);
+        return digits;
+      }
+
+      function formatIndianPhone(rawPhone) {
+        const wa = normalizeWaPhone(rawPhone);
+        if (!wa) return { wa: '', sms: '', display: 'No number saved' };
+        const formattedDisplay = wa.length === 12 && wa.startsWith('91')
+          ? `+91 ${wa.slice(2, 7)} ${wa.slice(7)}`
+          : '+' + wa;
+        return {
+          wa,
+          sms: '+' + wa,
+          display: formattedDisplay
+        };
+      }
+
+      function copyTextSafe(text, toastMsg = 'Copied to clipboard.') {
+        const value = String(text || '');
+        if (!value) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(value).catch(() => fallbackCopyTextarea(value));
+          } else {
+            fallbackCopyTextarea(value);
+          }
+        } catch (_e) {
+          fallbackCopyTextarea(value);
+        }
+        if (toastMsg) showToast(toastMsg);
+      }
+
+      function fallbackCopyTextarea(value) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_err) {
+          // Clipboard access blocked
+        }
+      }
+
+      function buildWhatsAppUrl(rawPhone, text) {
+        const waPhone = normalizeWaPhone(rawPhone);
+        const encoded = encodeURIComponent(text || '');
+        return waPhone
+          ? `https://api.whatsapp.com/send?phone=${waPhone}&text=${encoded}`
+          : `https://api.whatsapp.com/send?text=${encoded}`;
+      }
+
+      function buildSmsUri(rawPhone, text) {
+        const phoneInfo = formatIndianPhone(rawPhone);
+        const encoded = encodeURIComponent(text || '');
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+        const sep = isIOS ? '&' : '?';
+        return phoneInfo.sms
+          ? `sms:${phoneInfo.sms}${sep}body=${encoded}`
+          : `sms:${sep}body=${encoded}`;
+      }
+
+      function updateShareModalAnchors() {
+        const ta = $('balanceShareTextarea');
+        if (ta) lastBalanceShareText = ta.value;
+        const waUrl = buildWhatsAppUrl(lastBalanceSharePhone, lastBalanceShareText);
+        const waEl = $('instantWaLink');
+        const smsEl = $('shareSmsAnchor');
+        if (waEl) waEl.setAttribute('href', waUrl);
+        if (smsEl) smsEl.setAttribute('href', buildSmsUri(lastBalanceSharePhone, lastBalanceShareText));
+      }
+
+      function openWhatsAppDirect(phone, message) {
+        const msg = message || ($('balanceShareTextarea')?.value ?? lastBalanceShareText) || '';
+        const normPhone = normalizeWaPhone(phone !== null && phone !== undefined ? phone : lastBalanceSharePhone);
+        lastBalanceShareText = msg;
+        if (phone !== null && phone !== undefined) lastBalanceSharePhone = phone;
+        updateShareModalAnchors();
+
+        copyTextSafe(msg, '');
+        const waUrl = normPhone
+          ? 'https://api.whatsapp.com/send?phone=' + normPhone + '&text=' + encodeURIComponent(msg)
+          : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+
+        let launched = false;
+        try {
+          const a = document.createElement('a');
+          a.href = waUrl;
+          a.target = '_top';
+          a.rel = 'noopener noreferrer';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          launched = true;
+        } catch (_err) {
+          launched = false;
+        }
+
+        if (!launched) {
+          try {
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          } catch (_err2) {
+            // User can tap the big 26px WhatsApp button in the modal
+          }
+        }
+        return waUrl;
+      }
+
+      function launchSmsReliable(rawPhone, text) {
+        const msg = text || ($('balanceShareTextarea')?.value ?? lastBalanceShareText) || '';
+        const phone = rawPhone !== null && rawPhone !== undefined ? rawPhone : lastBalanceSharePhone;
+        lastBalanceShareText = msg;
+        lastBalanceSharePhone = phone;
+        updateShareModalAnchors();
+
+        copyTextSafe(msg, 'Copied for SMS — opening Messages...');
+        try {
+          window.location.href = buildSmsUri(phone, msg);
+        } catch (_err) {
+          showToast('SMS launch restricted here. Message copied — paste in Messages.');
+        }
+      }
+
+      function playFallbackAudioTone(freq = 660) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.05;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close().catch(() => {});
+          }, 160);
+        } catch (_e) {
+          // AudioContext unavailable
+        }
+      }
+
+      function speakPhrase(phrase, langList = ['en-IN', 'en-US']) {
+        if (!phrase) return;
+        try {
+          if ('speechSynthesis' in window) {
+            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            const u = new SpeechSynthesisUtterance(phrase);
+            for (let i = 0; i < langList.length; i++) {
+              const target = langList[i].toLowerCase();
+              const found = voices.find(v => String(v.lang || '').toLowerCase().startsWith(target.slice(0, 2)));
+              if (found) {
+                u.voice = found;
+                u.lang = found.lang;
+                break;
+              }
+            }
+            if (!u.lang) u.lang = langList[0] || 'en-IN';
+            u.rate = 0.98;
+            window.speechSynthesis.speak(u);
+          } else {
+            playFallbackAudioTone(680);
+          }
+        } catch (_e) {
+          playFallbackAudioTone(680);
+        }
+      }
+
+      function triggerCustomVoice(eventType, amount = 0, partyOrTitle = '') {
+        const v = db.voice;
+        if (eventType === 'received' && !v.onReceived) return;
+        if (eventType === 'debit' && !v.onDebit) return;
+        if (eventType === 'customer_add' && !v.onCustomerAdd) return;
+        if (eventType === 'notification' && !v.onNotifications) return;
+
+        const amtNum = Math.round((Number(amount) || 0) * 100) / 100;
+        const who = partyOrTitle || db.profile.businessName || 'Khata';
+        let bodoText = '';
+        let enText = '';
+
+        if (eventType === 'received') {
+          bodoText = (v.bodoReceivedTpl || '{amount} रां मोनबाय ({party})')
+            .replace('{amount}', String(amtNum))
+            .replace('{party}', who);
+          enText = `Money received ${amtNum} rupees for ${who}`;
+        } else if (eventType === 'debit') {
+          bodoText = (v.bodoDebitTpl || '{amount} रां बोखाबाय ({party})')
+            .replace('{amount}', String(amtNum))
+            .replace('{party}', who);
+          enText = `Money debited ${amtNum} rupees for ${who}`;
+        } else if (eventType === 'customer_add') {
+          bodoText = (v.bodoAddTpl || 'गोदान गाहाम राहा {party} दाजाबाय').replace('{party}', who);
+          enText = `Customer ${who} added`;
+        } else {
+          bodoText = `सिबिथाय खौरां: ${who}`;
+          enText = `Notification: ${who}`;
+        }
+
+        const mode = v.langMode || 'bodo-en';
+        if (mode === 'bodo') {
+          speakPhrase(bodoText, ['brx-IN', 'hi-IN', 'ne-NP', 'en-IN']);
+        } else if (mode === 'en') {
+          speakPhrase(enText, ['en-IN', 'en-US']);
+        } else {
+          speakPhrase(bodoText, ['brx-IN', 'hi-IN', 'ne-NP', 'en-IN']);
+          speakPhrase(enText, ['en-IN', 'en-US']);
+        }
+        playFallbackAudioTone(eventType === 'debit' ? 520 : 740);
+      }
+
+      function speakReceiptWithRemaining(side, amount, partyName, remainingAmt, isSettled) {
+        if (side === 'got') {
+          triggerCustomVoice('received', amount, partyName);
+          const remMsg = isSettled
+            ? `Remaining balance for ${partyName} is zero rupees.`
+            : `Remaining balance for ${partyName} is ${Math.round(remainingAmt)} rupees.`;
+          if ((db.voice.langMode || 'bodo-en') !== 'bodo' && db.voice.onReceived) {
+            speakPhrase(remMsg, ['en-IN', 'en-US']);
+          }
+        } else {
+          triggerCustomVoice('debit', amount, partyName);
+        }
+      }
+
+      function saveVoiceSettingsFromUI() {
+        db.voice.autoWhatsapp = !!$('autoWhatsappToggleSetting')?.checked;
+        db.voice.instantShareMode = db.voice.autoWhatsapp ? 'whatsapp' : 'ask';
+        db.voice.onReceived = !!$('voiceOnReceived')?.checked;
+        db.voice.onDebit = !!$('voiceOnDebit')?.checked;
+        db.voice.onCustomerAdd = !!$('voiceOnCustomerAdd')?.checked;
+        db.voice.onNotifications = !!$('voiceOnNotifications')?.checked;
+        db.voice.langMode = $('voiceLanguageSelect')?.value || 'bodo-en';
+        db.voice.bodoReceivedTpl = $('customBodoReceivedTpl')?.value.trim() || '{amount} रां मोनबाय ({party})';
+        db.voice.bodoDebitTpl = $('customBodoDebitTpl')?.value.trim() || '{amount} रां बोखाबाय ({party})';
+        db.voice.bodoAddTpl = $('customBodoAddTpl')?.value.trim() || 'गोदान गाहाम राहा {party} दाजाबाय';
+        saveDb();
+        showToast('WhatsApp & voice alert settings saved.');
+      }
+
+      /* =====================================================================
+         3. NAVIGATION, FLOATING ACTION BUTTON & MODALS
+         ===================================================================== */
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.screen-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+        $('screen-' + tab)?.classList.add('active');
+        $('tab-' + tab)?.classList.add('active');
+        updateFloatingFab();
+        renderAll();
+      }
+
+      function updateFloatingFab() {
+        const fab = $('khataFloatingFab');
+        if (!fab) return;
+        const showFab = currentTab === 'khata' && !selectedPartyId;
+        fab.classList.toggle('show', showFab);
+        setText('khataFloatingFabLabel', '+ Add Customer');
+      }
+
+      function openModal(id) {
+        $(id)?.classList.add('open');
+      }
+
+      function closeModal(id) {
+        $(id)?.classList.remove('open');
+      }
+
+      /* =====================================================================
+         4. LOAD / REMOVE DEMO DATA & RESET TO ₹0.00
+         ===================================================================== */
+      function hasAnyDemoRecords() {
+        return db.parties.some(p => p.isDemo)
+          || db.entries.some(e => e.isDemo)
+          || db.cashbook.some(c => c.isDemo);
+      }
+
+      function loadDemoData() {
+        clearDemoData(true);
+        const today = todayISO();
+        const now = new Date().toISOString();
+
+        db.parties.unshift(
+          { id: 'demo-p1', type: 'customer', name: 'Mamir Hussain', phone: '9365782305', upiId: 'mamir@upi', dueDate: '', createdAt: now, lastAt: now, isDemo: true },
+          { id: 'demo-p2', type: 'customer', name: 'Fiddush Ali', phone: '9854022334', upiId: '', dueDate: '', createdAt: now, lastAt: now, isDemo: true },
+          { id: 'demo-p3', type: 'supplier', name: 'Assam Agro Traders', phone: '9854033445', upiId: 'agro@upi', dueDate: '', createdAt: now, lastAt: now, isDemo: true }
+        );
+
+        db.entries.unshift(
+          { id: 'demo-e1', partyId: 'demo-p1', side: 'gave', amount: 4000, mode: 'Cash', date: today, note: 'Demo credit given', createdAt: now, isDemo: true },
+          { id: 'demo-e2', partyId: 'demo-p1', side: 'got', amount: 1100, mode: 'Installment', date: today, note: 'Demo payment received', createdAt: now, isDemo: true },
+          { id: 'demo-e3', partyId: 'demo-p2', side: 'gave', amount: 1500, mode: 'UPI', date: today, note: 'Demo due balance', createdAt: now, isDemo: true },
+          { id: 'demo-e4', partyId: 'demo-p3', side: 'got', amount: 1200, mode: 'Bank', date: today, note: 'Demo supplier payable', createdAt: now, isDemo: true }
+        );
+
+        db.cashbook.unshift(
+          { id: 'demo-c1', dir: 'in', amount: 1100, mode: 'Cash', date: today, note: 'Khata payment received (Mamir)', createdAt: now, isDemo: true }
+        );
+
+        pushNotification('demo', 'Demo Data Loaded', 'Sample demo records added. Remove anytime.', 0);
+        saveDb();
+        renderAll();
+        triggerCustomVoice('notification', 0, 'Demo data loaded');
+        showToast('Demo data loaded.');
+      }
+
+      function clearDemoData(silent = false) {
+        db.parties = db.parties.filter(p => !p.isDemo);
+        db.entries = db.entries.filter(e => !e.isDemo);
+        db.cashbook = db.cashbook.filter(c => !c.isDemo);
+        if (selectedPartyId && !db.parties.some(p => p.id === selectedPartyId)) {
+          selectedPartyId = null;
+          $('customerPassbookView')?.classList.remove('active');
+          if ($('khataMainListView')) $('khataMainListView').style.display = 'flex';
+        }
+        if (!silent) {
+          pushNotification('demo', 'Demo Data Removed', 'All demo entries cleared.', 0);
+          saveDb();
+          renderAll();
+          showToast('Demo data removed.');
+        }
+      }
+
+      function resetEverythingToZero() {
+        db = createZeroState();
+        selectedPartyId = null;
+        $('customerPassbookView')?.classList.remove('active');
+        if ($('khataMainListView')) $('khataMainListView').style.display = 'flex';
+        saveDb();
+        closeModal('resetConfirmModal');
+        renderAll();
+        showToast('Reset to ₹0.00.');
+      }
+
+      /* =====================================================================
+         5. KHATA PARTIES, PASSBOOK/LEDGER & SINGLE/OLD/ALL WHATSAPP SHARING
+         ===================================================================== */
+      function computePartyBalance(partyId) {
+        return db.entries
+          .filter(e => e.partyId === partyId)
+          .reduce((sum, e) => sum + (e.side === 'gave' ? Number(e.amount) : -Number(e.amount)), 0);
+      }
+
+      function computeBalanceUpToEntry(partyId, entryId) {
+        const list = db.entries.filter(e => e.partyId === partyId);
+        const asc = [...list].reverse();
+        let run = 0;
+        for (let i = 0; i < asc.length; i++) {
+          const item = asc[i];
+          run += item.side === 'gave' ? Number(item.amount) : -Number(item.amount);
+          if (item.id === entryId) return run;
+        }
+        return run;
+      }
+
+      function setPartyTab(tab) {
+        currentPartyTab = tab === 'supplier' ? 'supplier' : 'customer';
+        $('segCustBtn')?.classList.toggle('active', currentPartyTab === 'customer');
+        $('segSuppBtn')?.classList.toggle('active', currentPartyTab === 'supplier');
+        updateFloatingFab();
+        renderKhataScreen();
+      }
+
+      function setKhataFilter(f) {
+        currentKhataFilter = f;
+        ['all', 'due', 'settled'].forEach(k => {
+          $('chip-' + k)?.classList.toggle('active', k === f);
+        });
+        renderKhataScreen();
+      }
+
+      function openAddPartyModal(type = 'customer') {
+        const partyType = type === 'supplier' ? 'supplier' : 'customer';
+        if ($('partyIdField')) $('partyIdField').value = '';
+        setText('partyModalTitle', partyType === 'supplier' ? 'Add Supplier' : 'Add Customer');
+        if ($('partyTypeField')) $('partyTypeField').value = partyType;
+        if ($('partyNameField')) $('partyNameField').value = '';
+        if ($('partyPhoneField')) $('partyPhoneField').value = '';
+        if ($('partyOpeningField')) $('partyOpeningField').value = '';
+        if ($('partySideField')) $('partySideField').value = 'gave';
+        if ($('partyUpiField')) $('partyUpiField').value = '';
+        setText('partyFormErr', '');
+        if ($('partyDeleteRow')) $('partyDeleteRow').style.display = 'none';
+        openModal('partyModal');
+        setTimeout(() => $('partyNameField')?.focus(), 40);
+      }
+
+      function editSelectedParty() {
+        const p = db.parties.find(item => item.id === selectedPartyId);
+        if (!p) return;
+        $('partyIdField').value = p.id;
+        setText('partyModalTitle', 'Edit Party');
+        $('partyTypeField').value = p.type;
+        $('partyNameField').value = p.name;
+        $('partyPhoneField').value = p.phone;
+        $('partyOpeningField').value = '';
+        $('partySideField').value = 'gave';
+        $('partyUpiField').value = p.upiId || '';
+        setText('partyFormErr', '');
+        $('partyDeleteRow').style.display = 'grid';
+        openModal('partyModal');
+      }
+
+      function savePartySubmit(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const editId = ($('partyIdField')?.value || '').trim();
+        const type = $('partyTypeField')?.value === 'supplier' ? 'supplier' : 'customer';
+        const name = ($('partyNameField')?.value || '').trim();
+        const phone = ($('partyPhoneField')?.value || '').trim();
+        const opening = Math.max(0, Math.round((Number($('partyOpeningField')?.value) || 0) * 100) / 100);
+        const side = $('partySideField')?.value === 'got' ? 'got' : 'gave';
+        const upiId = ($('partyUpiField')?.value || '').trim();
+
+        if (!name) {
+          setText('partyFormErr', 'Please enter customer or supplier name.');
+          $('partyNameField')?.focus();
+          return;
+        }
+        if (phone.replace(/\D/g, '').length < 4) {
+          setText('partyFormErr', 'Please enter a valid mobile number (at least 4 digits).');
+          $('partyPhoneField')?.focus();
+          return;
+        }
+        setText('partyFormErr', '');
+
+        const now = new Date().toISOString();
+        if (editId) {
+          const idx = db.parties.findIndex(p => p.id === editId);
+          if (idx !== -1) {
+            db.parties[idx] = { ...db.parties[idx], type, name, phone, upiId, lastAt: now };
+            if (opening > 0) {
+              db.entries.unshift({
+                id: 'ent-' + Date.now(),
+                partyId: editId,
+                side,
+                amount: opening,
+                mode: 'Cash',
+                date: todayISO(),
+                note: 'Opening balance',
+                createdAt: now
+              });
+            }
+            pushNotification('party', 'Party Updated', `${name} updated.`, opening);
+            saveDb();
+            closeModal('partyModal');
+            renderAll();
+            showToast('Party updated.');
+          }
+          return;
+        }
+
+        const newId = 'pty-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+        db.parties.unshift({
+          id: newId,
+          type,
+          name,
+          phone,
+          upiId,
+          dueDate: '',
+          createdAt: now,
+          lastAt: now
+        });
+
+        if (opening > 0) {
+          db.entries.unshift({
+            id: 'ent-' + Date.now(),
+            partyId: newId,
+            side,
+            amount: opening,
+            mode: 'Cash',
+            date: todayISO(),
+            note: 'Opening balance',
+            createdAt: now
+          });
+        }
+
+        selectedPartyId = null;
+        $('customerPassbookView')?.classList.remove('active');
+        if ($('khataMainListView')) $('khataMainListView').style.display = 'flex';
+        setPartyTab(type);
+        setKhataFilter('all');
+        if ($('khataSearchInput')) $('khataSearchInput').value = '';
+        pushNotification('party', 'New Party Added', `${name} added as ${type}.`, opening);
+        saveDb();
+        closeModal('partyModal');
+        renderAll();
+        triggerCustomVoice('customer_add', opening, name);
+        showToast(`${name} added successfully.`);
+      }
+
+      function settleSelectedPartyNow() {
+        const id = $('partyIdField').value;
+        const p = db.parties.find(item => item.id === id);
+        if (!p) return;
+        const bal = computePartyBalance(p.id);
+        if (Math.abs(bal) < 0.01) {
+          showToast('Already settled at ₹0.00.');
+          return;
+        }
+        const now = new Date().toISOString();
+        db.entries.unshift({
+          id: 'ent-' + Date.now(),
+          partyId: p.id,
+          side: bal > 0 ? 'got' : 'gave',
+          amount: Math.abs(bal),
+          mode: 'Cash',
+          date: todayISO(),
+          note: 'Settled to ₹0.00',
+          createdAt: now
+        });
+        p.lastAt = now;
+        pushNotification('settle', 'Balance Settled', `${p.name} settled by ${fmtRs(Math.abs(bal))}.`, Math.abs(bal));
+        saveDb();
+        closeModal('partyModal');
+        renderAll();
+        triggerCustomVoice(bal > 0 ? 'received' : 'debit', Math.abs(bal), p.name);
+        showToast(`${p.name} settled.`);
+      }
+
+      function deletePartyFromModal() {
+        const id = $('partyIdField').value;
+        if (!id) return;
+        db.parties = db.parties.filter(p => p.id !== id);
+        db.entries = db.entries.filter(e => e.partyId !== id);
+        if (selectedPartyId === id) {
+          closeCustomerPassbook();
+        }
+        saveDb();
+        closeModal('partyModal');
+        renderAll();
+        showToast('Party deleted.');
+      }
+
+      function openCustomerPassbook(partyId) {
+        selectedPartyId = partyId;
+        $('khataMainListView').style.display = 'none';
+        $('customerPassbookView').classList.add('active');
+        updateFloatingFab();
+        renderPassbookView();
+      }
+
+      function closeCustomerPassbook() {
+        selectedPartyId = null;
+        $('customerPassbookView').classList.remove('active');
+        $('khataMainListView').style.display = 'flex';
+        updateFloatingFab();
+        renderKhataScreen();
+      }
+
+      function buildEntryReceiptText(party, entry, currentNetBal, balAfterEntry = null) {
+        const biz = db.profile.businessName || 'KHATA BOHI PRO';
+        const isGot = entry.side === 'got';
+        const actionLabel = isGot ? 'Money Received (Got ₹)' : 'Money Given (Gave ₹)';
+        const netStatus = currentNetBal > 0.009
+          ? `${fmtRs(currentNetBal)} (To Collect)`
+          : currentNetBal < -0.009
+            ? `${fmtRs(Math.abs(currentNetBal))} (To Pay)`
+            : '₹0.00 (Settled)';
+        const timePart = fmtTime(entry.createdAt);
+        const dateStr = timePart ? `${fmtDate(entry.date)} at ${timePart}` : fmtDate(entry.date);
+
+        const lines = [
+          `*${biz}*`,
+          `Party: ${party.name}`,
+          `Entry (${isGot ? 'Got' : 'Gave'}): ${fmtRs(entry.amount)} (${entry.mode})`,
+          `Type: ${actionLabel}`,
+          `Date: ${dateStr}`,
+          entry.note ? `Note: ${entry.note}` : ''
+        ];
+
+        if (balAfterEntry !== null && Math.abs(balAfterEntry - currentNetBal) > 0.01) {
+          lines.push(`Balance After This Entry: ${fmtRs(Math.abs(balAfterEntry))}`);
+        }
+        lines.push(`Updated Balance: ${netStatus}`);
+        return lines.filter(Boolean).join('\n');
+      }
+
+      function buildAllEntriesShareText(party) {
+        const biz = db.profile.businessName || 'KHATA BOHI PRO';
+        const list = db.entries.filter(e => e.partyId === party.id);
+        const netBal = computePartyBalance(party.id);
+        const netStatus = netBal > 0.009
+          ? `${fmtRs(netBal)} (To Collect)`
+          : netBal < -0.009
+            ? `${fmtRs(Math.abs(netBal))} (To Pay)`
+            : '₹0.00 (Settled)';
+
+        const totalGot = list.filter(e => e.side === 'got').reduce((s, e) => s + Number(e.amount), 0);
+        const totalGave = list.filter(e => e.side === 'gave').reduce((s, e) => s + Number(e.amount), 0);
+
+        const lines = [
+          `*${biz} — Full Khata Statement*`,
+          `Party: ${party.name}`,
+          `Total Entries: ${list.length}`,
+          `Total Got (Received): ${fmtRs(totalGot)}`,
+          `Total Gave (Given): ${fmtRs(totalGave)}`,
+          `Updated Balance: ${netStatus}`,
+          `-----------------------`
+        ];
+
+        if (!list.length) {
+          lines.push('No entries recorded yet.');
+        } else {
+          list.forEach((item, idx) => {
+            const sign = item.side === 'got' ? 'Got +' : 'Gave -';
+            const t = fmtTime(item.createdAt);
+            lines.push(`${idx + 1}. ${fmtDate(item.date)}${t ? ' ' + t : ''} | ${sign}${fmtRs(item.amount, 0)} (${item.mode}) - ${item.note}`);
+          });
+        }
+        return lines.join('\n');
+      }
+
+      function openBalanceShareModal(party, entry, currentNetBal, customTitle = null, customText = null, balAfterEntry = null) {
+        const statusText = currentNetBal > 0.009
+          ? `${fmtRs(currentNetBal)} (To Collect)`
+          : currentNetBal < -0.009
+            ? `${fmtRs(Math.abs(currentNetBal))} (To Pay)`
+            : '₹0.00 (Settled)';
+        const phoneInfo = formatIndianPhone(party.phone || '');
+        lastSharePartyId = party.id;
+        lastShareEntryId = entry ? entry.id : null;
+        lastBalanceSharePhone = party.phone || '';
+        lastBalanceShareText = customText || (entry ? buildEntryReceiptText(party, entry, currentNetBal, balAfterEntry) : '');
+        lastReceiptVoicePayload = entry ? {
+          side: entry.side,
+          amount: entry.amount,
+          partyName: party.name,
+          remaining: Math.abs(currentNetBal),
+          settled: Math.abs(currentNetBal) < 0.01
+        } : null;
+
+        setText('balanceShareModalTitle', customTitle || 'Updated Balance');
+        const phoneInput = $('shareRecipientPhoneField');
+        if (phoneInput) phoneInput.value = party.phone || '';
+        const ta = $('balanceShareTextarea');
+        if (ta) ta.value = lastBalanceShareText;
+
+        const entryRow = entry
+          ? `<div class="row-top"><span class="meta-text">Entry (${entry.side === 'got' ? 'Got' : 'Gave'})</span><strong class="${entry.side === 'got' ? 'text-credit' : 'text-debit'}">${fmtRs(entry.amount)}</strong></div>
+             <div class="row-top"><span class="meta-text">Date &amp; Note</span><span class="meta-text" style="color:var(--slate-900);">${esc(fmtDate(entry.date))} ${esc(fmtTime(entry.createdAt))} • ${esc(entry.note)}</span></div>`
+          : '';
+
+        $('balanceShareCard').innerHTML = `
+          <div class="row-top"><span class="meta-text">Party</span><strong id="shareModalPartyLine">${esc(party.name)}</strong></div>
+          ${entryRow}
+          <div class="row-top"><span class="meta-text">Updated Balance</span><strong>${esc(statusText)}</strong></div>
+        `;
+
+        const delBtn = $('deleteSingleEntryBtn');
+        if (delBtn) delBtn.style.display = entry ? 'inline-flex' : 'none';
+
+        updateShareModalAnchors();
+        openModal('balanceShareModal');
+      }
+
+      function refreshEntryPartyPhonePreview() {
+        const pid = selectedPartyId || $('entryPartyField')?.value;
+        const party = db.parties.find(p => p.id === pid);
+        const phoneInput = $('entryCustomerPhoneField');
+        if (phoneInput && party) {
+          phoneInput.value = party.phone || '';
+        }
+        setText('entryPartyPhonePreview', formatIndianPhone(party?.phone || '').display);
+      }
+
+      function openEntryModal(side, partyId = null) {
+        const isGot = side === 'got';
+        $('entrySideField').value = isGot ? 'got' : 'gave';
+        setText('entryModalTitle', isGot ? '↓ Got ₹ (Money Received)' : '↑ Gave ₹ (Money Given)');
+
+        const submitBtn = $('entrySubmitBtn');
+        if (submitBtn) {
+          submitBtn.textContent = isGot ? '↓ Save Got ₹' : '↑ Save Gave ₹';
+          submitBtn.className = isGot
+            ? 'btn-tactile btn-green-3d btn-26-action'
+            : 'btn-tactile btn-red-3d btn-26-action';
+        }
+
+        $('entryAmountField').value = '';
+        $('entryModeField').value = 'Cash';
+        $('entryDateField').value = todayISO();
+        $('entryNoteField').value = '';
+        setText('entryFormErr', '');
+        const autoWaOn = db.voice.autoWhatsapp !== false;
+        if ($('entryAutoWaCheckbox')) $('entryAutoWaCheckbox').checked = autoWaOn;
+
+        const selWrap = $('entryPartySelectWrap');
+        const sel = $('entryPartyField');
+        if (partyId) {
+          selWrap.style.display = 'none';
+          sel.value = partyId;
+        } else {
+          if (!db.parties.length) {
+            showToast('Add a customer or supplier first.');
+            return;
+          }
+          selWrap.style.display = 'flex';
+          sel.innerHTML = db.parties.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.type)})</option>`).join('');
+        }
+        refreshEntryPartyPhonePreview();
+        openModal('entryModal');
+        setTimeout(() => $('entryAmountField')?.focus(), 40);
+      }
+
+      function saveEntrySubmit(e) {
+        e.preventDefault();
+        const side = $('entrySideField').value === 'got' ? 'got' : 'gave';
+        const partyId = selectedPartyId || $('entryPartyField').value;
+        const amount = Math.round((Number($('entryAmountField').value) || 0) * 100) / 100;
+        const mode = $('entryModeField').value;
+        const date = $('entryDateField').value || todayISO();
+        const note = $('entryNoteField').value.trim() || (side === 'got' ? 'Money received' : 'Money given');
+        const autoWaChecked = $('entryAutoWaCheckbox') ? !!$('entryAutoWaCheckbox').checked : (db.voice.autoWhatsapp !== false);
+        const typedPhone = ($('entryCustomerPhoneField')?.value || '').trim();
+        const party = db.parties.find(p => p.id === partyId);
+
+        if (!party || amount <= 0) {
+          setText('entryFormErr', 'Select a party and enter an amount greater than ₹0.');
+          return;
+        }
+
+        if (typedPhone && typedPhone !== party.phone) {
+          party.phone = typedPhone;
+        }
+        db.voice.autoWhatsapp = autoWaChecked;
+        db.voice.instantShareMode = autoWaChecked ? 'whatsapp' : 'ask';
+
+        const now = new Date().toISOString();
+        const newEntry = {
+          id: 'ent-' + Date.now(),
+          partyId: party.id,
+          side,
+          amount,
+          mode,
+          date,
+          note,
+          createdAt: now
+        };
+        db.entries.unshift(newEntry);
+        party.lastAt = now;
+
+        if (mode === 'Cash' || mode === 'UPI') {
+          db.cashbook.unshift({
+            id: 'cb-' + Date.now(),
+            dir: side === 'got' ? 'in' : 'out',
+            amount,
+            mode,
+            date,
+            note: `${party.name} (${note})`,
+            createdAt: now
+          });
+        }
+
+        const updatedBal = computePartyBalance(party.id);
+        pushNotification(
+          side === 'got' ? 'received' : 'debit',
+          side === 'got' ? `Got ${fmtRs(amount)} from ${party.name}` : `Gave ${fmtRs(amount)} to ${party.name}`,
+          `${mode} • ${note} • Bal ${fmtRs(Math.abs(updatedBal))}`,
+          amount
+        );
+
+        saveDb();
+        closeModal('entryModal');
+        renderAll();
+
+        const text = buildEntryReceiptText(party, newEntry, updatedBal, updatedBal);
+        openBalanceShareModal(party, newEntry, updatedBal, 'Updated Balance', text, updatedBal);
+
+        if (autoWaChecked) {
+          openWhatsAppDirect(party.phone, text);
+        }
+
+        speakReceiptWithRemaining(side, amount, party.name, Math.abs(updatedBal), Math.abs(updatedBal) < 0.01);
+        showToast(side === 'got' ? 'Got ₹ saved! Tap WhatsApp to share.' : 'Gave ₹ saved! Tap WhatsApp to share.');
+      }
+
+      /* =====================================================================
+         6. CASHBOOK, BALANCE (BANKS + BILLS), REWARD & SETTINGS
+         ===================================================================== */
+      function openCashModal(dir) {
+        const isIn = dir === 'in';
+        $('cashDirField').value = isIn ? 'in' : 'out';
+        setText('cashModalTitle', isIn ? '↓ Money in (₹)' : '↑ Money out (₹)');
+        $('cashAmountField').value = '';
+        $('cashModeField').value = 'Cash';
+        $('cashDateField').value = todayISO();
+        $('cashNoteField').value = '';
+        setText('cashFormErr', '');
+        openModal('cashModal');
+      }
+
+      function saveCashSubmit(e) {
+        e.preventDefault();
+        const dir = $('cashDirField').value === 'out' ? 'out' : 'in';
+        const amount = Math.round((Number($('cashAmountField').value) || 0) * 100) / 100;
+        const mode = $('cashModeField').value;
+        const date = $('cashDateField').value || todayISO();
+        const note = $('cashNoteField').value.trim();
+
+        if (amount <= 0 || !note) {
+          setText('cashFormErr', 'Enter a valid amount and note.');
+          return;
+        }
+
+        db.cashbook.unshift({
+          id: 'cb-' + Date.now(),
+          dir,
+          amount,
+          mode,
+          date,
+          note,
+          createdAt: new Date().toISOString()
+        });
+
+        pushNotification(
+          dir === 'in' ? 'received' : 'debit',
+          dir === 'in' ? `Money in ${fmtRs(amount)}` : `Money out ${fmtRs(amount)}`,
+          `${mode} • ${note}`,
+          amount
+        );
+        saveDb();
+        closeModal('cashModal');
+        renderAll();
+        triggerCustomVoice(dir === 'in' ? 'received' : 'debit', amount, note);
+        showToast(dir === 'in' ? 'Money in saved.' : 'Money out saved.');
+      }
+
+      function verifyMpin(pin) {
+        const now = Date.now();
+        if (db.security.lockUntil && now < db.security.lockUntil) {
+          return { ok: false, msg: 'Locked briefly after failed attempts. Try again shortly.' };
+        }
+        if (hashPinSync(pin) === db.security.mpinHash) {
+          db.security.failedAttempts = 0;
+          db.security.lockUntil = 0;
+          return { ok: true };
+        }
+        db.security.failedAttempts += 1;
+        if (db.security.failedAttempts >= 4) {
+          db.security.lockUntil = now + 15000;
+          db.security.failedAttempts = 0;
+        }
+        saveDb();
+        return { ok: false, msg: 'Incorrect M-PIN (default is 1234).' };
+      }
+
+      function saveBankAccountSubmit(e) {
+        e.preventDefault();
+        const bankName = $('bankTitleField').value.trim();
+        const holder = $('bankHolderField').value.trim();
+        const accNum = $('bankAccNumField').value.trim();
+        const ifsc = $('bankIfscField').value.trim().toUpperCase();
+        const bal = Math.max(0, Math.round((Number($('bankBalField').value) || 0) * 100) / 100);
+
+        if (!bankName || !holder || accNum.replace(/\D/g, '').length < 4 || ifsc.length < 4) {
+          setText('bankFormErr', 'Fill bank name, holder, account number, and IFSC.');
+          return;
+        }
+
+        const last4 = accNum.slice(-4);
+        db.banks.unshift({
+          id: 'bnk-' + Date.now(),
+          bankName,
+          holder,
+          accNum,
+          ifsc,
+          last4,
+          balance: bal,
+          balanceRevealed: false
+        });
+        pushNotification('bank', 'Bank Account Linked', `${bankName} ••••${last4} (${ifsc})`, bal);
+        saveDb();
+        closeModal('addBankModal');
+        renderBalanceScreen();
+        triggerCustomVoice('notification', 0, `${bankName} linked`);
+        showToast('Bank account linked.');
+      }
+
+      function openBankActionModal(bankId) {
+        const b = db.banks.find(item => item.id === bankId);
+        if (!b) return;
+        $('activeBankIdField').value = b.id;
+        setText('bankActionTitle', `${b.bankName} ••••${b.last4}`);
+        $('bankVerifyMpinField').value = '';
+        $('bankTransferAmtField').value = '';
+        setText('bankActionErr', '');
+        $('bankActionSummary').innerHTML = `
+          <div class="row-top"><span class="meta-text">Holder</span><strong>${esc(b.holder)}</strong></div>
+          <div class="row-top"><span class="meta-text">Account / IFSC</span><strong>••••${esc(b.last4)} • ${esc(b.ifsc || '—')}</strong></div>
+          <div class="row-top"><span class="meta-text">Balance</span><strong>${b.balanceRevealed ? fmtRs(b.balance) : '•••• (Verify M-PIN)'}</strong></div>
+        `;
+        openModal('bankActionModal');
+      }
+
+      function checkSelectedBankBalance() {
+        const bankId = $('activeBankIdField').value;
+        const pin = $('bankVerifyMpinField').value;
+        const auth = verifyMpin(pin);
+        if (!auth.ok) {
+          setText('bankActionErr', auth.msg);
+          return;
+        }
+        const b = db.banks.find(item => item.id === bankId);
+        if (!b) return;
+        b.balanceRevealed = true;
+        pushNotification('bank', 'Bank Balance Checked', `${b.bankName} ••••${b.last4}: ${fmtRs(b.balance)}`, b.balance);
+        saveDb();
+        renderBalanceScreen();
+        openBankActionModal(b.id);
+        triggerCustomVoice('notification', b.balance, `${b.bankName} balance`);
+        showToast(`Balance: ${fmtRs(b.balance)}`);
+      }
+
+      function transferBankAndWallet(direction) {
+        const bankId = $('activeBankIdField').value;
+        const pin = $('bankVerifyMpinField').value;
+        const amt = Math.round((Number($('bankTransferAmtField').value) || 0) * 100) / 100;
+        const b = db.banks.find(item => item.id === bankId);
+
+        if (!b || amt <= 0) {
+          setText('bankActionErr', 'Enter a valid transfer amount.');
+          return;
+        }
+        if (direction === 'bank-to-wallet' && amt > b.balance) {
+          setText('bankActionErr', 'Insufficient bank balance.');
+          return;
+        }
+        if (direction === 'wallet-to-bank' && amt > db.wallet.balance) {
+          setText('bankActionErr', 'Insufficient wallet balance.');
+          return;
+        }
+        const auth = verifyMpin(pin);
+        if (!auth.ok) {
+          setText('bankActionErr', auth.msg);
+          return;
+        }
+
+        if (direction === 'bank-to-wallet') {
+          b.balance = Math.round((b.balance - amt) * 100) / 100;
+          db.wallet.balance = Math.round((db.wallet.balance + amt) * 100) / 100;
+          pushNotification('received', `Transferred ${fmtRs(amt)} to Wallet`, `From ${b.bankName} ••••${b.last4}`, amt);
+          triggerCustomVoice('received', amt, 'Wallet');
+        } else {
+          db.wallet.balance = Math.round((db.wallet.balance - amt) * 100) / 100;
+          b.balance = Math.round((b.balance + amt) * 100) / 100;
+          pushNotification('debit', `Transferred ${fmtRs(amt)} to Bank`, `To ${b.bankName} ••••${b.last4}`, amt);
+          triggerCustomVoice('debit', amt, b.bankName);
+        }
+
+        saveDb();
+        closeModal('bankActionModal');
+        renderBalanceScreen();
+        showToast('Transfer completed.');
+      }
+
+      function saveWalletTopUpSubmit(e) {
+        e.preventDefault();
+        const amt = Math.round((Number($('topUpAmountField').value) || 0) * 100) / 100;
+        const src = $('topUpSourceField').value;
+        if (amt <= 0) {
+          setText('topUpErr', 'Enter an amount greater than ₹0.');
+          return;
+        }
+        db.wallet.balance = Math.round((db.wallet.balance + amt) * 100) / 100;
+        pushNotification('received', `Added ${fmtRs(amt)} to Wallet`, `Via ${src}`, amt);
+        saveDb();
+        closeModal('walletTopUpModal');
+        renderBalanceScreen();
+        triggerCustomVoice('received', amt, 'Wallet');
+        showToast(`${fmtRs(amt)} added to Wallet.`);
+      }
+
+      function openBillPaymentModal(serviceName = 'Mobile') {
+        setText('billModalTitle', `${serviceName} Payment (₹)`);
+        $('billServiceField').value = serviceName;
+        $('billOperatorField').value = '';
+        $('billConsumerField').value = '';
+        $('billAmountField').value = '';
+        $('billFundingField').value = 'wallet';
+        $('billMpinField').value = '';
+        setText('billFormErr', '');
+        openModal('billPaymentModal');
+      }
+
+      function openReceiptModal(billObj) {
+        $('receiptDetailsBox').innerHTML = `
+          <div class="row-top"><span class="meta-text">Receipt ID</span><strong>${esc(billObj.id)}</strong></div>
+          <div class="row-top"><span class="meta-text">Service</span><strong>${esc(billObj.service)}</strong></div>
+          <div class="row-top"><span class="meta-text">Operator / Biller</span><strong>${esc(billObj.operator)}</strong></div>
+          <div class="row-top"><span class="meta-text">Consumer / Number</span><strong>${esc(billObj.consumer)}</strong></div>
+          <div class="row-top"><span class="meta-text">Amount Paid</span><strong class="text-debit">${fmtRs(billObj.amount)}</strong></div>
+          <div class="row-top"><span class="meta-text">Cashback</span><strong class="text-credit">+${fmtRs(billObj.cashback)}</strong></div>
+          <div class="row-top"><span class="meta-text">Date</span><strong>${esc(billObj.date)}</strong></div>
+        `;
+        openModal('receiptModal');
+      }
+
+      function saveBillPaymentSubmit(e) {
+        e.preventDefault();
+        const service = $('billServiceField').value;
+        const operator = $('billOperatorField').value.trim();
+        const consumer = $('billConsumerField').value.trim();
+        const amt = Math.round((Number($('billAmountField').value) || 0) * 100) / 100;
+        const funding = $('billFundingField').value;
+        const pin = $('billMpinField').value;
+
+        if (!operator || !consumer || amt <= 0) {
+          setText('billFormErr', 'Enter operator, number/ID, and valid amount.');
+          return;
+        }
+        const auth = verifyMpin(pin);
+        if (!auth.ok) {
+          setText('billFormErr', auth.msg);
+          return;
+        }
+
+        if (amt > db.wallet.balance) {
+          if (funding === 'auto-topup') {
+            const shortfall = Math.round((amt - db.wallet.balance) * 100) / 100;
+            db.wallet.balance = Math.round((db.wallet.balance + shortfall) * 100) / 100;
+            pushNotification('received', `Auto Top-Up ${fmtRs(shortfall)}`, `UPI top-up for ${service}`, shortfall);
+          } else {
+            setText('billFormErr', `Insufficient wallet (${fmtRs(db.wallet.balance)}). Use Auto Top-Up or + Add Money.`);
+            return;
+          }
+        }
+
+        const cb = amt >= 50 ? Math.min(50, Math.round(amt * 0.02 * 100) / 100) : 0;
+        db.wallet.balance = Math.round((db.wallet.balance - amt) * 100) / 100;
+        db.wallet.cashback = Math.round((db.wallet.cashback + cb) * 100) / 100;
+
+        const receipt = {
+          id: 'RCP-' + Date.now().toString().slice(-6),
+          service,
+          operator,
+          consumer,
+          amount: amt,
+          cashback: cb,
+          date: todayISO()
+        };
+        db.wallet.bills.unshift(receipt);
+
+        pushNotification('debit', `Paid ${fmtRs(amt)} for ${service}`, `${operator} (${consumer})`, amt);
+        saveDb();
+        closeModal('billPaymentModal');
+        renderBalanceScreen();
+        openReceiptModal(receipt);
+        triggerCustomVoice('debit', amt, service);
+        showToast(`${service} payment of ${fmtRs(amt)} complete.`);
+      }
+
+      /* =====================================================================
+         7. RENDER ALL SCREENS
+         ===================================================================== */
+      function renderHeader() {
+        const biz = db.profile.businessName || 'KHATA BOHI PRO';
+        const init = biz.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'KB';
+        setText('topMonogram', init);
+        setText('topBizName', biz);
+        const dStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+        setText('topKicker', dStr);
+        setText('headerDemoToggleBtn', hasAnyDemoRecords() ? 'Clear Demo' : 'Load Demo');
+        $('notifBadgeDot')?.classList.toggle('active', db.notifications.some(n => n.unread));
+      }
+
+      function renderKhataScreen() {
+        let receivables = 0;
+        let payables = 0;
+        db.parties.forEach(p => {
+          const b = computePartyBalance(p.id);
+          if (b > 0.009) receivables += b;
+          else if (b < -0.009) payables += Math.abs(b);
+        });
+        const net = receivables - payables;
+
+        const today = todayISO();
+        const todayGot = db.entries.filter(e => e.date === today && e.side === 'got').reduce((s, e) => s + e.amount, 0);
+        const todayGave = db.entries.filter(e => e.date === today && e.side === 'gave').reduce((s, e) => s + e.amount, 0);
+
+        setText('heroNetLabel', net >= 0 ? 'Net Balance (To Collect)' : 'Net Balance (To Pay)');
+        setText('heroNetBalance', fmtRs(Math.abs(net)));
+        setText('heroCollectChip', net >= 0 ? 'TO COLLECT' : 'TO PAY');
+        setText('todayNetPill', `Today Got ${fmtRs(todayGot, 0)} • Give ${fmtRs(todayGave, 0)}`);
+        setText('totalReceivablesVal', fmtRs(receivables));
+        setText('totalPayablesVal', fmtRs(payables));
+
+        const custs = db.parties.filter(p => p.type === 'customer');
+        const supps = db.parties.filter(p => p.type === 'supplier');
+        setText('custTabCount', custs.length);
+        setText('suppTabCount', supps.length);
+
+        const pool = currentPartyTab === 'supplier' ? supps : custs;
+        const duePool = pool.filter(p => Math.abs(computePartyBalance(p.id)) > 0.009);
+        const settledPool = pool.filter(p => Math.abs(computePartyBalance(p.id)) <= 0.009);
+
+        setText('chipCountAll', pool.length);
+        setText('chipCountDue', duePool.length);
+        setText('chipCountSettled', settledPool.length);
+
+        let list = pool;
+        if (currentKhataFilter === 'due') list = duePool;
+        if (currentKhataFilter === 'settled') list = settledPool;
+
+        const q = ($('khataSearchInput')?.value || '').trim().toLowerCase();
+        if (q) {
+          list = list.filter(p => p.name.toLowerCase().includes(q) || p.phone.toLowerCase().includes(q));
+        }
+
+        list = [...list].sort((a, b) => {
+          if (currentKhataSort === 'amount') return Math.abs(computePartyBalance(b.id)) - Math.abs(computePartyBalance(a.id));
+          return a.name.localeCompare(b.name);
+        });
+
+        const listEl = $('khataPartyList');
+        if (!list.length) {
+          const noun = currentPartyTab === 'supplier' ? 'supplier' : 'customer';
+          listEl.innerHTML = `<div class="empty-box">No ${noun}s yet. Tap Add ${noun.charAt(0).toUpperCase() + noun.slice(1)} or Load Demo Data.</div>`;
+        } else {
+          listEl.innerHTML = list.map(p => {
+            const b = computePartyBalance(p.id);
+            const init = p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'PT';
+            const cls = b > 0.009 ? 'text-credit' : b < -0.009 ? 'text-debit' : '';
+            const tag = b > 0.009 ? "You'll Get" : b < -0.009 ? "You'll Give" : 'Settled';
+            const badge = p.isDemo ? '<span class="demo-pill">DEMO</span>' : '';
+            return `
+              <div class="party-card" data-party-id="${p.id}">
+                <div class="party-left">
+                  <div class="avatar-circle">${esc(init)}</div>
+                  <div class="party-meta-col">
+                    <div class="party-title">${esc(p.name)}${badge}</div>
+                    <div class="party-sub">${esc(formatIndianPhone(p.phone).display)}</div>
+                  </div>
+                </div>
+                <div class="party-right">
+                  <div class="party-amt tabular-nums ${cls}">${fmtRs(Math.abs(b), 0)}</div>
+                  <div class="party-sub ${cls}">${tag}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        setText('recentActivityCount', `${db.entries.length} ${db.entries.length === 1 ? 'entry' : 'entries'}`);
+        const recentEl = $('khataRecentActivityList');
+        if (!db.entries.length) {
+          recentEl.innerHTML = '<div class="empty-box">No recent activity yet.</div>';
+        } else {
+          recentEl.innerHTML = db.entries.slice(0, 5).map(en => {
+            const pt = db.parties.find(p => p.id === en.partyId);
+            const pName = pt ? pt.name : 'Party';
+            return `
+              <div class="row-card" data-party-id="${esc(en.partyId)}" style="cursor:pointer;">
+                <div class="row-top">
+                  <div>
+                    <div class="party-title">${esc(pName)} • ${en.side === 'got' ? 'Got ₹' : 'Gave ₹'}</div>
+                    <div class="party-sub">${esc(en.date)} • ${esc(en.mode)} • ${esc(en.note)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <strong class="party-amt tabular-nums ${en.side === 'got' ? 'text-credit' : 'text-debit'}">
+                      ${en.side === 'got' ? '+' : '-'}${fmtRs(en.amount, 0)}
+                    </strong>
+                    <button type="button" class="mini-share-btn wa" data-share-entry="${en.id}" data-channel="modal">💬 Share</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        setText('demoBannerStatus', hasAnyDemoRecords()
+          ? 'Demo data is active. Tap Remove / Clear Demo Data anytime.'
+          : 'Starts clean at ₹0.00. Load sample records or remove anytime.');
+
+        if (selectedPartyId) renderPassbookView();
+      }
+
+      function renderPassbookView() {
+        const p = db.parties.find(item => item.id === selectedPartyId);
+        if (!p) {
+          closeCustomerPassbook();
+          return;
+        }
+        const init = p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'PT';
+        setText('pbAvatar', init);
+        setText('pbName', p.name);
+        setText('pbPhone', formatIndianPhone(p.phone).display);
+        const callBtn = $('pbCallBtn');
+        if (callBtn) callBtn.href = `tel:${p.phone.replace(/[^+\d]/g, '')}`;
+
+        const bal = computePartyBalance(p.id);
+        const amtEl = $('pbBalanceAmount');
+        if (bal > 0.009) {
+          setText('pbBalanceLabel', 'To collect');
+          amtEl.className = 'hero-amount tabular-nums text-debit';
+          amtEl.textContent = fmtRs(bal, 0);
+        } else if (bal < -0.009) {
+          setText('pbBalanceLabel', 'To pay');
+          amtEl.className = 'hero-amount tabular-nums text-credit';
+          amtEl.textContent = fmtRs(Math.abs(bal), 0);
+        } else {
+          setText('pbBalanceLabel', 'Settled');
+          amtEl.className = 'hero-amount tabular-nums';
+          amtEl.textContent = '₹0';
+        }
+
+        setText('pbDueDateLabel', p.dueDate ? `Due: ${p.dueDate}` : 'Set Due Date');
+
+        const list = db.entries.filter(e => e.partyId === p.id);
+        setText('pbCountText', `${list.length} ${list.length === 1 ? 'entry' : 'entries'} • Tap any row to share`);
+
+        const box = $('pbEntriesList');
+        if (!list.length) {
+          box.innerHTML = '<div class="empty-box">No entries yet. Tap ↑ Gave ₹ or ↓ Got ₹ below.</div>';
+          return;
+        }
+
+        if (passbookMode === 'ledger') {
+          const asc = [...list].reverse();
+          let run = 0;
+          const withBal = asc.map(item => {
+            run += item.side === 'gave' ? item.amount : -item.amount;
+            return { ...item, run };
+          }).reverse();
+
+          box.innerHTML = `
+            <div class="day-card">
+              <div class="day-card-head">
+                <span>Date / Note</span>
+                <span style="text-align:right;">Gave / Got</span>
+                <span style="text-align:right;">Balance</span>
+              </div>
+              ${withBal.map(r => `
+                <div class="day-card-row tappable-entry" data-share-entry="${r.id}" data-channel="modal">
+                  <div>
+                    <div>${esc(r.date)} • ${esc(r.mode)}</div>
+                    <div class="meta-text">${esc(r.note)}</div>
+                  </div>
+                  <div style="text-align:right;" class="tabular-nums ${r.side === 'gave' ? 'text-debit' : 'text-credit'}">
+                    ${r.side === 'gave' ? '-' : '+'}${fmtRs(r.amount, 0)}
+                  </div>
+                  <div style="text-align:right;" class="tabular-nums">${fmtRs(Math.abs(r.run), 0)}</div>
+                  <div class="entry-share-strip">
+                    <span class="meta-text">Tap row for receipt</span>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="mini-share-btn wa" data-share-entry="${r.id}" data-channel="modal">💬 Share</button>
+                      <button type="button" class="mini-share-btn sms" data-share-entry="${r.id}" data-channel="sms">📩 SMS</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          const groups = {};
+          list.forEach(item => {
+            const k = item.date || todayISO();
+            if (!groups[k]) groups[k] = [];
+            groups[k].push(item);
+          });
+          box.innerHTML = Object.keys(groups).map(day => `
+            <div class="day-card">
+              <div class="day-card-head">
+                <span>${esc(fmtDate(day))}</span>
+                <span style="text-align:right;">Gave ₹</span>
+                <span style="text-align:right;">Got ₹</span>
+              </div>
+              ${groups[day].map(it => `
+                <div class="day-card-row tappable-entry" data-share-entry="${it.id}" data-channel="modal">
+                  <div>
+                    <div>${esc(fmtTime(it.createdAt))} (${esc(it.mode)})</div>
+                    <div class="meta-text">${esc(it.note)}</div>
+                  </div>
+                  <div style="text-align:right;" class="tabular-nums text-debit">${it.side === 'gave' ? fmtRs(it.amount, 0) : '—'}</div>
+                  <div style="text-align:right;" class="tabular-nums text-credit">${it.side === 'got' ? fmtRs(it.amount, 0) : '—'}</div>
+                  <div class="entry-share-strip">
+                    <span class="meta-text">Tap row for receipt</span>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="mini-share-btn wa" data-share-entry="${it.id}" data-channel="modal">💬 Share</button>
+                      <button type="button" class="mini-share-btn sms" data-share-entry="${it.id}" data-channel="sms">📩 SMS</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderCashbookScreen() {
+        const all = db.cashbook;
+        const inTotal = all.filter(c => c.dir === 'in').reduce((s, c) => s + c.amount, 0);
+        const outTotal = all.filter(c => c.dir === 'out').reduce((s, c) => s + c.amount, 0);
+        const cashHand = inTotal - outTotal;
+
+        const cashOnly = all.filter(c => c.mode === 'Cash').reduce((s, c) => s + (c.dir === 'in' ? c.amount : -c.amount), 0);
+        const upiOnly = all.filter(c => c.mode === 'UPI').reduce((s, c) => s + (c.dir === 'in' ? c.amount : -c.amount), 0);
+
+        const today = todayISO();
+        const outToday = all.filter(c => c.dir === 'out' && c.date === today).reduce((s, c) => s + c.amount, 0);
+        const inToday = all.filter(c => c.dir === 'in' && c.date === today).reduce((s, c) => s + c.amount, 0);
+
+        setText('cbCashInHand', fmtRs(cashHand));
+        setText('cbCashUpiSplit', `Cash ${fmtRs(cashOnly, 0)} • UPI ${fmtRs(upiOnly, 0)}`);
+        setText('cbOutToday', fmtRs(outToday, 0));
+        setText('cbInToday', fmtRs(inToday, 0));
+
+        const q = ($('cbSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = all.filter(c => {
+          const modeOk = cashbookFilter === 'all' || c.mode === cashbookFilter;
+          const qOk = !q || c.note.toLowerCase().includes(q) || c.mode.toLowerCase().includes(q);
+          return modeOk && qOk;
+        });
+
+        const container = $('cbEntriesContainer');
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-box">No cashbook entries yet. Tap ↑ Money out or ↓ Money in.</div>';
+          return;
+        }
+
+        if (cashbookViewMode === 'ledger') {
+          const asc = [...filtered].reverse();
+          let run = 0;
+          const rows = asc.map(c => {
+            run += c.dir === 'in' ? c.amount : -c.amount;
+            return { ...c, run };
+          }).reverse();
+          container.innerHTML = `
+            <div class="day-card">
+              <div class="day-card-head">
+                <span>Date / Note</span>
+                <span style="text-align:right;">Out / In</span>
+                <span style="text-align:right;">Balance</span>
+              </div>
+              ${rows.map(r => `
+                <div class="day-card-row">
+                  <div>
+                    <div>${esc(r.note)}</div>
+                    <div class="meta-text">${esc(r.date)} • ${esc(r.mode)}</div>
+                  </div>
+                  <div style="text-align:right;" class="tabular-nums ${r.dir === 'in' ? 'text-credit' : 'text-debit'}">
+                    ${r.dir === 'in' ? '+' : '-'}${fmtRs(r.amount, 0)}
+                  </div>
+                  <div style="text-align:right;" class="tabular-nums">${fmtRs(r.run, 0)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          container.innerHTML = `<div class="stack-list">${filtered.map(c => `
+            <div class="row-card">
+              <div class="row-top">
+                <div>
+                  <div class="party-title">${esc(c.note)}</div>
+                  <div class="party-sub">${esc(fmtDate(c.date))} • ${esc(fmtTime(c.createdAt))} (${esc(c.mode)})</div>
+                </div>
+                <div class="party-amt tabular-nums ${c.dir === 'in' ? 'text-credit' : 'text-debit'}">
+                  ${c.dir === 'in' ? '+' : '-'}${fmtRs(c.amount, 0)}
+                </div>
+              </div>
+            </div>
+          `).join('')}</div>`;
+        }
+      }
+
+      function renderBalanceScreen() {
+        setText('balWalletAmount', fmtRs(db.wallet.balance));
+        setText('balCashbackPill', `Cashback ${fmtRs(db.wallet.cashback)}`);
+
+        const banksBox = $('linkedBanksContainer');
+        if (!db.banks.length) {
+          banksBox.innerHTML = '<div class="empty-box">No bank accounts linked yet. Tap + Add Bank Account.</div>';
+        } else {
+          banksBox.innerHTML = db.banks.map(b => `
+            <div class="row-card" data-bank-id="${b.id}" style="cursor:pointer;">
+              <div class="row-top">
+                <div>
+                  <div class="party-title">${esc(b.bankName)} ••••${esc(b.last4)}</div>
+                  <div class="party-sub">${esc(b.holder)} • ${esc(b.ifsc || '')} • M-PIN Balance &amp; Transfer</div>
+                </div>
+                <strong class="party-amt tabular-nums">${b.balanceRevealed ? fmtRs(b.balance, 0) : '••••'}</strong>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const billsBox = $('billReceiptsContainer');
+        if (!db.wallet.bills.length) {
+          billsBox.innerHTML = '<div class="empty-box">No recharge or bill payment receipts yet.</div>';
+        } else {
+          billsBox.innerHTML = db.wallet.bills.slice(0, 6).map((bl, idx) => `
+            <div class="row-card" data-bill-idx="${idx}" style="cursor:pointer;">
+              <div class="row-top">
+                <div>
+                  <div class="party-title">${esc(bl.service)} • ${esc(bl.operator)}</div>
+                  <div class="party-sub">A/C: ${esc(bl.consumer)} • ${esc(bl.date)} • Tap for receipt</div>
+                </div>
+                <strong class="party-amt tabular-nums text-debit">-${fmtRs(bl.amount, 0)}</strong>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderRewardScreen() {
+        setText('referCountRing', db.referral.claimedCount);
+        setText('referEarningsVal', fmtRs(db.referral.earnings));
+        const chars = String(db.referral.code || 'KBP884').padEnd(6, '0').slice(0, 6).split('');
+        $('referCodeBoxes').innerHTML = chars.map(ch => `<div class="code-box-cell">${esc(ch)}</div>`).join('');
+        setText('referInviteUrlText', `https://khatabohi.app/r/${chars.join('')}`);
+      }
+
+      function renderSettingsScreen() {
+        const owner = db.profile.ownerName || db.profile.businessName || 'Kalayan Banda';
+        const init = owner.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'KB';
+        setText('settingsAvatar', init);
+        setText('settingsOwnerName', owner);
+        setText('settingsEmailPhone', db.profile.phone || 'Tap Edit to set WhatsApp & UPI ID');
+        setText('settingsUpiDisplay', db.profile.upiId || 'Not configured');
+
+        $('voiceOnReceived').checked = !!db.voice.onReceived;
+        $('voiceOnDebit').checked = !!db.voice.onDebit;
+        $('voiceOnCustomerAdd').checked = !!db.voice.onCustomerAdd;
+        $('voiceOnNotifications').checked = !!db.voice.onNotifications;
+        if ($('autoWhatsappToggleSetting')) $('autoWhatsappToggleSetting').checked = db.voice.autoWhatsapp !== false;
+        $('voiceLanguageSelect').value = db.voice.langMode || 'bodo-en';
+        $('customBodoReceivedTpl').value = db.voice.bodoReceivedTpl || '';
+        $('customBodoDebitTpl').value = db.voice.bodoDebitTpl || '';
+        $('customBodoAddTpl').value = db.voice.bodoAddTpl || '';
+
+        setText('lastBackupLabel', db.profile.lastBackupAt
+          ? `Last Backup: ${fmtDate(db.profile.lastBackupAt)} ${fmtTime(db.profile.lastBackupAt)}`
+          : 'Last Backup: Never');
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderKhataScreen();
+        renderCashbookScreen();
+        renderBalanceScreen();
+        renderRewardScreen();
+        renderSettingsScreen();
+      }
+
+      /* =====================================================================
+         8. EVENT LISTENERS & INITIALIZATION
+         ===================================================================== */
+      function openUpiQrModal(partyId = null) {
+        const party = partyId ? db.parties.find(p => p.id === partyId) : null;
+        const upiId = (party?.upiId || db.profile.upiId || 'Not configured').trim();
+        const bal = party ? Math.max(0, computePartyBalance(party.id)) : 0;
+        setText('upiModalTitle', party ? `UPI QR — ${party.name}` : 'Merchant UPI & QR');
+        setText('upiModalIdText', upiId);
+        setText('upiModalAmtText', fmtRs(bal));
+        if ($('upiQuickEditField')) $('upiQuickEditField').value = db.profile.upiId || '';
+
+        const seed = upiId + bal + (party?.phone || '');
+        let gridHtml = '';
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const corner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+            const ch = seed.charCodeAt((r * 7 + c) % Math.max(1, seed.length)) || 65;
+            const on = corner || ((ch + r + c) % 2 === 0);
+            gridHtml += `<span class="qr-sq ${on ? 'on' : ''}"></span>`;
+          }
+        }
+        if ($('upiQrMatrix')) $('upiQrMatrix').innerHTML = gridHtml;
+        openModal('upiQrModal');
+      }
+
+      let appInitialized = false;
+
+      function initApp() {
+        if (appInitialized) return;
+        appInitialized = true;
+        loadDb();
+        renderAll();
+
+        document.addEventListener('click', (e) => {
+          if (e.target && e.target.classList && e.target.classList.contains('modal-overlay')) {
+            e.target.classList.remove('open');
+            return;
+          }
+
+          const closeTarget = e.target.closest('[data-close]');
+          if (closeTarget) {
+            closeModal(closeTarget.getAttribute('data-close'));
+            return;
+          }
+
+          const navBtn = e.target.closest('[data-nav]');
+          if (navBtn) {
+            switchTab(navBtn.getAttribute('data-nav'));
+            return;
+          }
+
+          const presetBtn = e.target.closest('[data-preset-target]');
+          if (presetBtn) {
+            const targetId = presetBtn.getAttribute('data-preset-target');
+            const val = presetBtn.getAttribute('data-preset-val');
+            if ($(targetId)) $(targetId).value = val;
+            return;
+          }
+
+          const shareEntryBtn = e.target.closest('[data-share-entry]');
+          if (shareEntryBtn) {
+            e.stopPropagation();
+            const entryId = shareEntryBtn.getAttribute('data-share-entry');
+            const channel = shareEntryBtn.getAttribute('data-channel');
+            const entry = db.entries.find(item => item.id === entryId);
+            const party = entry ? db.parties.find(p => p.id === entry.partyId) : null;
+            if (entry && party) {
+              const currentNetBal = computePartyBalance(party.id);
+              const balAfterEntry = computeBalanceUpToEntry(party.id, entry.id);
+              const text = buildEntryReceiptText(party, entry, currentNetBal, balAfterEntry);
+              openBalanceShareModal(party, entry, currentNetBal, 'Updated Balance', text, balAfterEntry);
+              if (channel === 'whatsapp') {
+                openWhatsAppDirect(party.phone, text);
+              } else if (channel === 'sms') {
+                launchSmsReliable(party.phone, text);
+              }
+            }
+            return;
+          }
+
+          const partyCard = e.target.closest('[data-party-id]');
+          if (partyCard) {
+            switchTab('khata');
+            openCustomerPassbook(partyCard.getAttribute('data-party-id'));
+            return;
+          }
+
+          const bankCard = e.target.closest('[data-bank-id]');
+          if (bankCard) {
+            openBankActionModal(bankCard.getAttribute('data-bank-id'));
+            return;
+          }
+
+          const billCard = e.target.closest('[data-bill-idx]');
+          if (billCard) {
+            const idx = Number(billCard.getAttribute('data-bill-idx'));
+            if (db.wallet.bills[idx]) openReceiptModal(db.wallet.bills[idx]);
+            return;
+          }
+
+          const actEl = e.target.closest('[data-action]');
+          if (!actEl) return;
+          const act = actEl.getAttribute('data-action');
+
+          if (act === 'open-biz') {
+            $('bizNameField').value = db.profile.businessName || '';
+            $('bizOwnerField').value = db.profile.ownerName || '';
+            $('bizPhoneField').value = db.profile.phone || '';
+            $('bizUpiField').value = db.profile.upiId || '';
+            setText('bizFormErr', '');
+            openModal('businessModal');
+          } else if (act === 'toggle-demo') {
+            if (hasAnyDemoRecords()) clearDemoData(false);
+            else loadDemoData();
+          } else if (act === 'open-upi') {
+            openUpiQrModal(null);
+          } else if (act === 'open-notifs') {
+            db.notifications.forEach(n => { n.unread = false; });
+            saveDb();
+            renderHeader();
+            const box = $('notificationsListBox');
+            box.innerHTML = db.notifications.length
+              ? db.notifications.map(n => `
+                  <div class="row-card">
+                    <div class="row-top"><strong class="party-title">${esc(n.title)}</strong><span class="meta-text">${esc(fmtTime(n.at))}</span></div>
+                    <div class="meta-text">${esc(n.detail)}</div>
+                  </div>
+                `).join('')
+              : '<div class="empty-box">No notifications yet.</div>';
+            openModal('notificationsModal');
+          } else if (act === 'add-party') {
+            openAddPartyModal(actEl.getAttribute('data-type') || 'customer');
+          } else if (act === 'fab-add') {
+            openAddPartyModal(currentPartyTab === 'supplier' ? 'supplier' : 'customer');
+          } else if (act === 'open-tools') {
+            openModal('businessToolsModal');
+          } else if (act === 'party-tab') {
+            setPartyTab(actEl.getAttribute('data-tab'));
+          } else if (act === 'sort-khata') {
+            currentKhataSort = currentKhataSort === 'name' ? 'amount' : 'name';
+            showToast(currentKhataSort === 'amount' ? 'Sorted by balance.' : 'Sorted by name.');
+            renderKhataScreen();
+          } else if (act === 'filter-khata') {
+            setKhataFilter(actEl.getAttribute('data-filter'));
+          } else if (act === 'load-demo') {
+            loadDemoData();
+          } else if (act === 'clear-demo') {
+            clearDemoData(false);
+          } else if (act === 'close-passbook') {
+            closeCustomerPassbook();
+          } else if (act === 'edit-party') {
+            editSelectedParty();
+          } else if (act === 'settle-party') {
+            settleSelectedPartyNow();
+          } else if (act === 'delete-party') {
+            deletePartyFromModal();
+          } else if (act === 'toggle-due') {
+            const p = db.parties.find(item => item.id === selectedPartyId);
+            if (p) {
+              const d = new Date();
+              d.setDate(d.getDate() + 7);
+              p.dueDate = p.dueDate ? '' : d.toISOString().slice(0, 10);
+              saveDb();
+              renderPassbookView();
+              showToast(p.dueDate ? `Due date set: ${p.dueDate}` : 'Due date cleared.');
+            }
+          } else if (act === 'remind-party') {
+            const p = db.parties.find(item => item.id === selectedPartyId);
+            if (p) {
+              const bal = computePartyBalance(p.id);
+              const duePart = p.dueDate ? `\nDue Date: ${p.dueDate}` : '';
+              const upiPart = db.profile.upiId ? `\nPay via UPI: ${db.profile.upiId}` : '';
+              const txt = `${db.profile.businessName} — Payment Reminder\nHello ${p.name}, your balance is ${fmtRs(Math.abs(bal))} (${bal >= 0 ? 'To Collect' : 'To Pay'}).${duePart}${upiPart}`;
+              pushNotification('reminder', 'Payment Reminder Ready', txt, Math.abs(bal));
+              saveDb();
+              triggerCustomVoice('notification', Math.abs(bal), `Reminder for ${p.name}`);
+              openBalanceShareModal(p, null, bal, 'Share Payment Reminder', txt);
+            }
+          } else if (act === 'share-all-entries') {
+            const p = db.parties.find(item => item.id === selectedPartyId);
+            if (p) {
+              const bal = computePartyBalance(p.id);
+              const txt = buildAllEntriesShareText(p);
+              openBalanceShareModal(p, null, bal, 'All Entries Summary', txt);
+            }
+          } else if (act === 'party-upi') {
+            openUpiQrModal(selectedPartyId);
+          } else if (act === 'party-statement') {
+            const p = db.parties.find(item => item.id === selectedPartyId);
+            if (p) {
+              const list = db.entries.filter(item => item.partyId === p.id);
+              const bal = computePartyBalance(p.id);
+              const body = list.map(item => `${item.date} | ${item.side.toUpperCase()} | ${fmtRs(item.amount)} | ${item.mode} | ${item.note}`).join('\n') || 'No entries.';
+              const w = window.open('', '_blank');
+              if (w) {
+                w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>${esc(db.profile.businessName)} — Statement</h2><p><strong>Party:</strong> ${esc(p.name)} (${esc(p.phone)})</p><p><strong>Balance:</strong> ${fmtRs(Math.abs(bal))} (${bal >= 0 ? 'To collect' : 'To pay'})</p><pre style="background:#f4f6f9;padding:12px;border-radius:8px;">${esc(body)}</pre></body></html>`);
+                w.document.close();
+                w.print();
+              } else {
+                copyTextSafe(body, 'Statement copied to clipboard.');
+              }
+            }
+          } else if (act === 'pb-mode') {
+            passbookMode = actEl.getAttribute('data-mode') === 'ledger' ? 'ledger' : 'passbook';
+            $('pbPassbookTab')?.classList.toggle('active', passbookMode === 'passbook');
+            $('pbLedgerTab')?.classList.toggle('active', passbookMode === 'ledger');
+            renderPassbookView();
+          } else if (act === 'open-entry') {
+            openEntryModal(actEl.getAttribute('data-side'), selectedPartyId);
+          } else if (act === 'share-wa-receipt') {
+            const currentText = $('balanceShareTextarea')?.value ?? lastBalanceShareText;
+            const currentPhone = $('shareRecipientPhoneField')?.value ?? lastBalanceSharePhone;
+            updateShareModalAnchors();
+            copyTextSafe(currentText, 'Copied! Opening WhatsApp...');
+            if (!actEl.closest('a')) {
+              e.preventDefault();
+              openWhatsAppDirect(currentPhone, currentText);
+            }
+          } else if (act === 'share-sms-receipt') {
+            const currentText = $('balanceShareTextarea')?.value ?? lastBalanceShareText;
+            const currentPhone = $('shareRecipientPhoneField')?.value ?? lastBalanceSharePhone;
+            updateShareModalAnchors();
+            copyTextSafe(currentText, 'Copied for SMS — opening Messages...');
+            if (!actEl.closest('a')) {
+              e.preventDefault();
+              launchSmsReliable(currentPhone, currentText);
+            }
+          } else if (act === 'copy-receipt') {
+            const currentText = $('balanceShareTextarea')?.value ?? lastBalanceShareText;
+            copyTextSafe(currentText, 'Summary copied to clipboard.');
+          } else if (act === 'delete-single-entry') {
+            if (lastShareEntryId) {
+              db.entries = db.entries.filter(item => item.id !== lastShareEntryId);
+              lastShareEntryId = null;
+              saveDb();
+              closeModal('balanceShareModal');
+              renderAll();
+              showToast('Entry deleted.');
+            }
+          } else if (act === 'replay-voice') {
+            if (lastReceiptVoicePayload) {
+              const p = lastReceiptVoicePayload;
+              speakReceiptWithRemaining(p.side, p.amount, p.partyName, p.remaining, p.settled);
+              showToast('Voice receipt alert replayed.');
+            } else {
+              triggerCustomVoice('notification', 0, db.profile.businessName || 'Khata Alert');
+              showToast('Voice alert replayed.');
+            }
+          } else if (act === 'open-cash') {
+            openCashModal(actEl.getAttribute('data-dir'));
+          } else if (act === 'cb-view') {
+            cashbookViewMode = actEl.getAttribute('data-mode') === 'ledger' ? 'ledger' : 'passbook';
+            $('cbViewPassbook')?.classList.toggle('active', cashbookViewMode === 'passbook');
+            $('cbViewLedger')?.classList.toggle('active', cashbookViewMode === 'ledger');
+            renderCashbookScreen();
+          } else if (act === 'cb-filter') {
+            cashbookFilter = actEl.getAttribute('data-filter') || 'all';
+            ['all', 'Cash', 'UPI'].forEach(k => {
+              const id = k === 'all' ? 'cbChipAll' : k === 'Cash' ? 'cbChipCash' : 'cbChipUpi';
+              $(id)?.classList.toggle('active', k === cashbookFilter);
+            });
+            renderCashbookScreen();
+          } else if (act === 'cb-statement') {
+            const rows = db.cashbook.map(c => `${c.date} | ${c.dir.toUpperCase()} | ${fmtRs(c.amount)} | ${c.mode} | ${c.note}`).join('\n') || 'No entries.';
+            const w = window.open('', '_blank');
+            if (w) {
+              w.document.write(`<html><body style="font-family:sans-serif;padding:24px;"><h2>${esc(db.profile.businessName)} — Cashbook Statement</h2><pre style="background:#f4f6f9;padding:12px;border-radius:8px;">${esc(rows)}</pre></body></html>`);
+              w.document.close();
+              w.print();
+            } else {
+              copyTextSafe(rows, 'Cashbook statement copied.');
+            }
+          } else if (act === 'open-topup') {
+            $('topUpAmountField').value = '';
+            setText('topUpErr', '');
+            openModal('walletTopUpModal');
+          } else if (act === 'open-add-bank') {
+            $('bankTitleField').value = '';
+            $('bankHolderField').value = db.profile.ownerName || '';
+            $('bankAccNumField').value = '';
+            $('bankIfscField').value = '';
+            $('bankBalField').value = '';
+            setText('bankFormErr', '');
+            openModal('addBankModal');
+          } else if (act === 'check-bank-bal') {
+            checkSelectedBankBalance();
+          } else if (act === 'transfer-bank') {
+            transferBankAndWallet(actEl.getAttribute('data-dir'));
+          } else if (act === 'open-bill') {
+            openBillPaymentModal(actEl.getAttribute('data-service') || 'Mobile');
+          } else if (act === 'copy-refer') {
+            copyTextSafe($('referInviteUrlText')?.textContent || '', 'Referral link copied.');
+          } else if (act === 'wa-refer') {
+            const link = $('referInviteUrlText')?.textContent || '';
+            const msg = `Use KHATA BOHI PRO with my referral code ${db.referral.code}: ${link}`;
+            lastBalanceSharePhone = '';
+            lastBalanceShareText = msg;
+            openWhatsAppDirect('', msg);
+          } else if (act === 'claim-refer') {
+            db.referral.claimedCount += 1;
+            db.referral.earnings = Math.round((db.referral.earnings + 50) * 100) / 100;
+            pushNotification('referral', 'Referral Reward Claimed', 'Earned +₹50 referral reward.', 50);
+            saveDb();
+            renderRewardScreen();
+            triggerCustomVoice('received', 50, 'Referral Reward');
+            showToast('+₹50 referral reward claimed.');
+          } else if (act === 'save-upi') {
+            const upi = $('upiQuickEditField').value.trim();
+            if (!upi.includes('@')) {
+              showToast('Enter a valid UPI ID (e.g. name@upi).');
+              return;
+            }
+            db.profile.upiId = upi;
+            saveDb();
+            renderAll();
+            openUpiQrModal(selectedPartyId);
+            showToast('UPI ID saved.');
+          } else if (act === 'log-upi-in') {
+            const upi = $('upiQuickEditField').value.trim() || db.profile.upiId || 'UPI';
+            db.profile.upiId = upi;
+            db.cashbook.unshift({
+              id: 'cb-' + Date.now(),
+              dir: 'in',
+              amount: 100,
+              mode: 'UPI',
+              date: todayISO(),
+              note: `UPI payment (${upi})`,
+              createdAt: new Date().toISOString()
+            });
+            pushNotification('received', 'UPI Received ₹100.00', `Via ${upi}`, 100);
+            saveDb();
+            closeModal('upiQrModal');
+            renderAll();
+            triggerCustomVoice('received', 100, 'UPI');
+            showToast('Logged ₹100 UPI received.');
+          } else if (act === 'test-voice') {
+            const vt = actEl.getAttribute('data-vtype');
+            if (vt === 'received') triggerCustomVoice('received', 500, 'Customer Payment');
+            else if (vt === 'debit') triggerCustomVoice('debit', 300, 'Debit Entry');
+            else if (vt === 'customer_add') triggerCustomVoice('customer_add', 0, 'New Customer');
+            else triggerCustomVoice('notification', 0, 'Khata Alert');
+            showToast('Voice alert tested.');
+          } else if (act === 'export-json') {
+            const json = JSON.stringify(db, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `khata-bohi-pro-backup-${todayISO()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            db.profile.lastBackupAt = new Date().toISOString();
+            saveDb();
+            renderSettingsScreen();
+            showToast('JSON backup exported.');
+          } else if (act === 'import-json') {
+            $('restoreJsonFile')?.click();
+          } else if (act === 'open-mpin') {
+            $('oldMpinField').value = '';
+            $('newMpinField').value = '';
+            setText('changeMpinErr', '');
+            openModal('changeMpinModal');
+          } else if (act === 'open-reset') {
+            openModal('resetConfirmModal');
+          } else if (act === 'confirm-reset') {
+            resetEverythingToZero();
+          } else if (act === 'tool-entry') {
+            closeModal('businessToolsModal');
+            openEntryModal(actEl.getAttribute('data-side'), null);
+          } else if (act === 'tool-upi') {
+            closeModal('businessToolsModal');
+            openUpiQrModal(null);
+          } else if (act === 'tool-balance') {
+            closeModal('businessToolsModal');
+            switchTab('balance');
+          }
+        });
+
+        $('khataSearchInput')?.addEventListener('input', renderKhataScreen);
+        $('cbSearchInput')?.addEventListener('input', renderCashbookScreen);
+        $('entryPartyField')?.addEventListener('change', refreshEntryPartyPhonePreview);
+        $('entryCustomerPhoneField')?.addEventListener('input', (e) => {
+          setText('entryPartyPhonePreview', formatIndianPhone(e.target.value).display);
+        });
+        $('balanceShareTextarea')?.addEventListener('input', updateShareModalAnchors);
+        $('shareRecipientPhoneField')?.addEventListener('input', (e) => {
+          const val = String(e.target.value || '').trim();
+          lastBalanceSharePhone = val;
+          updateShareModalAnchors();
+          if (lastSharePartyId) {
+            const p = db.parties.find(item => item.id === lastSharePartyId);
+            if (p) {
+              p.phone = val;
+              saveDb();
+              setText('shareModalPartyLine', p.name);
+              if (selectedPartyId === p.id) setText('pbPhone', formatIndianPhone(val).display);
+              renderKhataScreen();
+            }
+          }
+        });
+
+        $('entryAutoWaCheckbox')?.addEventListener('change', () => {
+          db.voice.autoWhatsapp = !!$('entryAutoWaCheckbox').checked;
+          db.voice.instantShareMode = db.voice.autoWhatsapp ? 'whatsapp' : 'ask';
+          saveDb();
+        });
+
+        $('partyForm')?.addEventListener('submit', savePartySubmit);
+        $('entryForm')?.addEventListener('submit', saveEntrySubmit);
+        $('cashForm')?.addEventListener('submit', saveCashSubmit);
+        $('addBankForm')?.addEventListener('submit', saveBankAccountSubmit);
+        $('walletTopUpForm')?.addEventListener('submit', saveWalletTopUpSubmit);
+        $('billPaymentForm')?.addEventListener('submit', saveBillPaymentSubmit);
+
+        $('businessForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bizName = $('bizNameField').value.trim();
+          if (!bizName) {
+            setText('bizFormErr', 'Business name is required.');
+            return;
+          }
+          db.profile.businessName = bizName;
+          db.profile.ownerName = $('bizOwnerField').value.trim() || bizName;
+          db.profile.phone = $('bizPhoneField').value.trim();
+          db.profile.upiId = $('bizUpiField').value.trim();
+          saveDb();
+          closeModal('businessModal');
+          renderAll();
+          showToast('Business profile saved.');
+        });
+
+        $('changeMpinForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const oldPin = $('oldMpinField').value;
+          const newPin = $('newMpinField').value.trim();
+          if (!/^\d{4,6}$/.test(newPin)) {
+            setText('changeMpinErr', 'New M-PIN must be 4–6 digits.');
+            return;
+          }
+          const auth = verifyMpin(oldPin);
+          if (!auth.ok) {
+            setText('changeMpinErr', auth.msg);
+            return;
+          }
+          db.security.mpinHash = hashPinSync(newPin);
+          saveDb();
+          closeModal('changeMpinModal');
+          showToast('M-PIN updated.');
+        });
+
+        ['autoWhatsappToggleSetting', 'voiceOnReceived', 'voiceOnDebit', 'voiceOnCustomerAdd', 'voiceOnNotifications', 'voiceLanguageSelect', 'customBodoReceivedTpl', 'customBodoDebitTpl', 'customBodoAddTpl'].forEach(id => {
+          $(id)?.addEventListener('change', saveVoiceSettingsFromUI);
+        });
+
+        $('restoreJsonFile')?.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const parsed = JSON.parse(String(r.result || '{}'));
+              localStorage.setItem(DB_KEY, JSON.stringify(parsed));
+              selectedPartyId = null;
+              loadDb();
+              renderAll();
+              showToast('Backup restored.');
+            } catch (_err) {
+              showToast('Invalid JSON backup file.');
+            }
+            e.target.value = '';
+          };
+          r.readAsText(f);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
